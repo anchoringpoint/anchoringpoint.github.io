@@ -1,0 +1,298 @@
+:root {
+  --md-text-font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+[data-md-color-scheme="default"] {
+  --blog-surface: #fffefa;
+  --blog-border: #dce4df;
+  --blog-banner: #eaf3ef;
+  --blog-glow: #c5e9dc;
+  --blog-ink: #162b28;
+  --blog-muted: #4b625b;
+  --blog-accent: #116a5a;
+  --blog-banner-ink: #132f29;
+  --md-default-bg-color: #f8faf8;
+  --md-default-fg-color: #253631;
+  --md-default-fg-color--light: var(--blog-muted);
+  --md-typeset-a-color: var(--blog-accent);
+  --md-accent-fg-color: #0d7861;
+}
+
+[data-md-color-scheme="slate"] {
+  --blog-surface: #192622;
+  --blog-border: #354944;
+  --blog-banner: #182e28;
+  --blog-glow: #254d41;
+  --blog-ink: #e6f1ed;
+  --blog-muted: #a9bdb5;
+  --blog-accent: #80d4b9;
+  --blog-banner-ink: #e9faf3;
+  --md-default-bg-color: #111b18;
+  --md-default-fg-color: #d3e1dc;
+  --md-default-fg-color--light: var(--blog-muted);
+  --md-typeset-a-color: var(--blog-accent);
+  --md-accent-fg-color: #a1ebd1;
+}
+
+[data-md-color-scheme] {
+  --md-primary-fg-color: var(--blog-surface);
+  --md-primary-bg-color: var(--blog-ink);
+  --md-primary-bg-color--light: var(--blog-muted);
+  --md-footer-bg-color: var(--blog-surface);
+  --md-footer-bg-color--dark: var(--blog-surface);
+  --md-footer-fg-color: var(--blog-ink);
+  --md-footer-fg-color--light: var(--blog-muted);
+  --md-footer-fg-color--lighter: var(--blog-muted);
+}
+
+.md-header {
+  border-bottom: 1px solid var(--blog-border);
+  box-shadow: none;
+}
+
+.md-header__title {
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+.md-header__button.md-logo {
+  color: var(--blog-accent);
+}
+
+.md-header__button.md-logo svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.md-grid {
+  max-width: 76rem;
+}
+
+.md-footer {
+  border-top: 1px solid var(--blog-border);
+}
+
+@media screen and (min-width: 60em) {
+  .md-search__form {
+    border: 1px solid var(--blog-border);
+    border-radius: .45rem;
+    background: var(--md-default-bg-color);
+  }
+}
+
+.md-main__inner {
+  margin-top: 1.65rem;
+}
+
+.md-content__inner {
+  margin: 0 .9rem 2rem;
+}
+
+.md-content__inner.md-typeset {
+  font-size: .84rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--blog-ink);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.md-typeset h1 {
+  margin: 0 0 .75em;
+  font-size: clamp(1.55rem, 1.1rem + 1.15vw, 2.1rem);
+  font-weight: 740;
+  letter-spacing: -.03em;
+}
+
+.md-typeset h2 {
+  margin-top: 1.9em;
+  padding-bottom: .42em;
+  border-bottom: 1px solid var(--blog-border);
+  font-size: 1.27rem;
+  font-weight: 700;
+}
+
+.md-typeset h3 {
+  margin-top: 1.5em;
+  font-weight: 690;
+}
+
+.md-typeset h4 {
+  font-weight: 660;
+}
+
+.md-typeset strong,
+.md-nav__title {
+  color: var(--blog-ink);
+}
+
+.md-typeset li::marker {
+  color: var(--blog-accent);
+}
+
+.md-typeset :is(ul, ol) :is(ul, ol) {
+  margin-top: .35em;
+  margin-bottom: .45em;
+}
+
+.md-typeset li > p {
+  margin: .45em 0;
+}
+
+.md-typeset blockquote {
+  border-inline-start: .15rem solid var(--blog-accent);
+}
+
+.md-typeset a:focus-visible,
+.md-header a:focus-visible {
+  outline: 2px solid var(--blog-accent);
+  outline-offset: 3px;
+}
+
+.md-content__inner:has(.blog-title) {
+  max-width: 53rem;
+  margin-inline: auto;
+  padding-inline: clamp(.9rem, 3vw, 2.25rem);
+}
+
+.md-typeset .blog-title {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(8.5rem, 19vw, 13.5rem);
+  padding: clamp(1.3rem, 4vw, 2.9rem);
+  border: 1px solid var(--blog-border);
+  border-radius: .95rem;
+  background: radial-gradient(ellipse at 100% 0%, var(--blog-glow), transparent 62%), var(--blog-banner);
+  color: var(--blog-banner-ink);
+  font-size: clamp(1.85rem, 1.12rem + 2.65vw, 3.35rem);
+  font-weight: 750;
+  letter-spacing: -.055em;
+}
+
+.blog-title::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(circle, var(--blog-accent) .04rem, transparent .055rem) 0 0 / .7rem .7rem;
+  opacity: .18;
+  mask-image: linear-gradient(142deg, transparent 43%, #000 100%);
+  content: "";
+}
+
+.blog-title .headerlink {
+  display: none;
+}
+
+.md-typeset .blog-title + h2 {
+  margin: 1.65rem 0 .8rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.1rem;
+}
+
+.md-typeset .blog-title ~ ul {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  list-style: none;
+}
+
+.md-typeset .blog-title ~ ul > li {
+  margin: 0;
+  padding: 0;
+}
+
+.md-typeset .blog-title ~ ul a {
+  display: flex;
+  min-height: 3.15rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--blog-border);
+  border-radius: .6rem;
+  background: var(--blog-surface);
+  color: var(--blog-ink);
+  font-size: .87rem;
+  font-weight: 630;
+  line-height: 1.5;
+  transition: background-color .18s, border-color .18s;
+}
+
+.md-typeset .blog-title ~ ul a::after {
+  width: .34rem;
+  height: .34rem;
+  flex: 0 0 .34rem;
+  margin-inline-end: .2rem;
+  border: solid var(--blog-accent);
+  border-width: .095rem .095rem 0 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.md-typeset .blog-title ~ ul a:hover {
+  border-color: var(--blog-accent);
+  background: var(--blog-banner);
+}
+
+@media screen and (max-width: 45em) {
+  .md-main__inner {
+    margin-top: .85rem;
+  }
+
+  .md-typeset .blog-title {
+    letter-spacing: -.045em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .blog-title ~ ul a {
+    transition: none;
+  }
+}
+
+
+.md-typeset .home-about,
+.md-typeset .profile-link {
+  display: inline-block;
+  padding: .38rem .66rem;
+  border: 1px solid var(--blog-border);
+  border-radius: .4rem;
+  background: var(--blog-surface);
+  color: var(--blog-accent);
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.md-typeset .home-about:hover,
+.md-typeset .profile-link:hover {
+  border-color: var(--blog-accent);
+  background: var(--blog-banner);
+}
+
+.md-typeset .profile-avatar {
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--blog-border);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+.md-typeset p:has(> .profile-avatar) {
+  margin: 1rem 0 .2rem;
+  line-height: 0;
+}
+
+.md-typeset p:has(> .profile-avatar) + h2 {
+  margin-top: .62rem;
+}
