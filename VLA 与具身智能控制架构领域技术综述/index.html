@@ -1,0 +1,800 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://anchoringpoint.github.io/VLA%20%E4%B8%8E%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E6%8E%A7%E5%88%B6%E6%9E%B6%E6%9E%84%E9%A2%86%E5%9F%9F%E6%8A%80%E6%9C%AF%E7%BB%BC%E8%BF%B0/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../%E7%9F%A5%E4%B9%8ETim%E6%9C%AA%E6%9D%A5%E4%B9%8B%E5%85%89/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>VLA 与具身智能控制架构领域技术综述 - anchoringpoint's Blog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.16.22/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vla" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="anchoringpoint&#39;s Blog" class="md-header__button md-logo" aria-label="anchoringpoint's Blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            anchoringpoint's Blog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VLA 与具身智能控制架构领域技术综述
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="anchoringpoint&#39;s Blog" class="md-nav__button md-logo" aria-label="anchoringpoint's Blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    anchoringpoint's Blog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    anchoringpoint's Blog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 与具身智能控制架构领域技术综述
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 与具身智能控制架构领域技术综述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 核心概览与产业定位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 成立条件与关键技术突破
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-l1l5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 当前能力分级与工程实况（L1–L5）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 主流技术路线、核心瓶颈与行业洗牌逻辑
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 主流技术路线、核心瓶颈与行业洗牌逻辑">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 三条主流技术路线及适用边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 外层逻辑并不复杂，一线团队真正在解决的四个底层工程瓶颈
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 通用多模态基座模型冲击下的行业洗牌逻辑
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 核心代表项目
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 长效评估标准
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%9F%A5%E4%B9%8ETim%E6%9C%AA%E6%9D%A5%E4%B9%8B%E5%85%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    知乎Tim未来之光
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E9%9D%9E%E6%9A%B4%E5%8A%9B%E6%B2%9F%E9%80%9A/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非暴力沟通
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 核心概览与产业定位
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 成立条件与关键技术突破
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-l1l5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 当前能力分级与工程实况（L1–L5）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 主流技术路线、核心瓶颈与行业洗牌逻辑
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 主流技术路线、核心瓶颈与行业洗牌逻辑">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 三条主流技术路线及适用边界
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 外层逻辑并不复杂，一线团队真正在解决的四个底层工程瓶颈
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 通用多模态基座模型冲击下的行业洗牌逻辑
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 核心代表项目
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 长效评估标准
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="vla">VLA 与具身智能控制架构领域技术综述</h1>
+<p><strong>技术状态快照日期：2026年12月</strong></p>
+<h2 id="1">1. 核心概览与产业定位</h2>
+<p>视觉-语言-动作模型（Vision-Language-Action，简称 VLA）与具身智能控制架构的核心目标，是让物理机器人能够在非结构化的开放环境中，直接根据自然语言指令和实时多模态传感器输入，自主完成环境感知、任务规划与连续物理操作。
+从工程分工和商业落地的角度看，这一领域的真实生态位并非替代现有工业自动化，短期内也并非面向消费级家庭市场，而是聚焦于<strong>工业与商业 B 端中传统自动化无法覆盖的非标柔性环节</strong>。
+1. <strong>与传统工业自动化的边界</strong>
+   在汽车焊装、高速冲压、饮料灌装等结构化、固定节拍的场景中，专用自动化流水线和可编程刚性机械臂在速度、精度与成本上已经高度成熟，不需要引入计算开销高昂的大模型。VLA 真正切入的是工厂与商业现场中高度依赖人工的非标环节，例如汽车总装线的柔性线束插接、3C 电子小批量频繁换线装配、电商仓库海量异形商品的拆零拣选与打包，以及商用洗衣房的布草折叠等。
+2. <strong>B 端优先于 C 端家庭的工程与经济原因</strong>
+   * <strong>环境边界可控</strong>：工厂、仓库与商用工位的光照、空间布局和物料品类属于有限集合，容错要求相对明确。在当前系统达到 95% 左右自主率时，可以通过“一名运维人员同时监管多台设备并远程处理异常”的模式投入运行；而家庭环境存在极高随机性与安全责任风险，单次故障即可导致体验不可用。
+   * <strong>投入产出比（ROI）明确</strong>：当前具备双臂灵巧手或全身运动能力的机器人硬件与部署成本仍达数万至十余万美元。普通家庭难以承担该成本，而在高人力成本地区或三班倒工业工位中，替代人工的回本周期通常可在 1 至 2 年内闭环。
+   * <strong>持续产出物理交互数据</strong>：B 端工业与商业现场具备规范的安全隔离，没有家庭隐私限制。机器人每天连续运行产生的真实失败案例与纠错轨迹，是模型通过在线强化学习提升长尾可靠性的核心数据来源。</p>
+<h2 id="2">2. 成立条件与关键技术突破</h2>
+<p>过去基于深度学习的机器人策略长期难以走出实验室，主要受限于三项工程障碍：开放环境下的视觉与语义泛化能力不足、大模型高推理延迟与底层电机高频控制需求不匹配，以及真实物理交互数据采集成本过高。近年来，行业通过四项具体工程机制实现了系统闭环。
+1. <strong>动作块预测（Action Chunking）缓解频率错配</strong>
+   大参数视觉语言模型（VLM）的单次前向推理通常耗时数十至数百毫秒，而机器人关节的平滑运动与接触力控通常要求 20 Hz 至 200 Hz 以上的控制频率。动作块预测机制让模型在单次推理中不再只输出下一帧的单个关节目标，而是直接预测未来连续 <span class="arithmatex">\(H\)</span> 步（例如 50 步）的动作轨迹序列。底层执行器在等待下一次模型推理返回的间隙，依次执行当前动作块内的指令，从而在低频推理条件下保持机械运动的连续性。
+2. <strong>连续动作生成头（Diffusion Policy 与 Flow Matching）替代离散量化</strong>
+   早期方案尝试用自回归语言模型直接输出离散化的动作词元（Token），在高精度、多自由度操作中容易产生量化误差和关节抖动。目前主流方案在模型末端接入基于扩散模型（Diffusion）或流匹配（Flow Matching）的连续动作生成头。这类模块在推理时通过少量去噪或流积分步骤（例如 10 步），直接输出平滑且支持多峰分布的连续关节角度或末端位姿序列，解决了同一操作任务存在多种合法路径时普通均方误差回归输出无效平均轨迹的问题。
+3. <strong>异步分层解耦架构（System 2、System 1 与 System 0）</strong>
+   工程界借用认知科学术语，按推理频率与职责将控制系统划分为独立异步运行的层级：
+   * <strong>System 2（低频高层规划层）</strong>：通常由十亿至百亿参数级的 VLM 构成，以 1 Hz 至 9 Hz 的频率处理图像与自然语言指令，负责视觉语义理解、任务拆解与长程纠错，输出高层意图特征向量或子任务指令。
+   * <strong>System 1（高频底层策略层）</strong>：通常由数千万至数亿参数的轻量级策略网络构成，部署在机器人机载算力上，以 50 Hz 至 200 Hz 的频率接收实时图像、本体关节状态与 System 2 下发的条件特征，输出连续关节控制目标。
+   * <strong>System 0（千赫兹级底层运控层）</strong>：由传统全身控制（WBC）、模型预测控制（MPC）或强化学习底层运动控制器构成，以约 1 kHz 的频率直接计算电机力矩，维持双足动态平衡与物理接触稳定边界。
+4. <strong>多源异构数据混合训练管线</strong>
+   由于完全依赖人工遥操作采集真实机器人数据的成本极高，当前主流训练管线将三类数据混合使用：互联网图文与人类第一视角操作视频（提供开放世界视觉语义与物体交互先验）、物理仿真引擎大规模生成的合成轨迹（提供低成本的动作空间覆盖），以及少量高质量的跨本体真实遥操作轨迹与真机强化学习经验（对齐真实物理动力学）。
+关于周边技术的明确边界：<strong>传统工业控制算法（PID、MPC、WBC）</strong> 并非被神经网络淘汰，而是在现代人形与移动操作机器人中作为 System 0 承担最底层的力矩分配与安全稳定边界；<strong>世界模型（World Model）</strong> 侧重于根据当前状态与动作预测未来环境画面或隐状态，目前主要作为离线仿真器、合成数据生成器或规划期内部推演模块，而非直接替代高频执行策略。</p>
+<h2 id="3-l1l5">3. 当前能力分级与工程实况（L1–L5）</h2>
+<p>如果按照<strong>物体形态（刚性至柔性/微小）、身体自由度（固定臂至全身移动）、任务时长（数秒至数小时）与环境开放度</strong>将 VLA 任务划分为 5 个难度等级，截至 2026 年底，行业的真实进展表现为：<strong>商业试点集中在 L2，顶级实验室演示刚触及 L3，L4 与 L5 尚未攻克。</strong>
+1. <strong>L1：固定工位内的刚性物体短程操作（已完全攻克）</strong>
+   * <strong>典型任务</strong>：固定桌面上的抓取放置、按语言指令分类刚性物体、开关抽屉。
+   * <strong>当前状态</strong>：已经成为行业基线能力。除闭源大模型外，4.5 亿参数至数十亿参数的开源轻量级 VLA 模型在单张消费级显卡微调后即可稳定完成。
+2. <strong>L2：半结构化场景下的双臂灵巧与柔性物体操作（当前商业试点主力区间）</strong>
+   * <strong>典型任务</strong>：折叠衣物、纸箱成型、电商包裹分拣与打包、清理餐桌、操作咖啡机。这类任务涉及布料与软包装的不可预测形变，需要双臂协同并持续数十秒至数分钟。
+   * <strong>当前状态</strong>：已跨过可用门槛并进入早期商业部署，但局限在单一垂直工位。例如，采用真实经验强化学习微调的工业打包 VLA 已在客户现场实现单班次 96.4% 的自主率，并在商业洗衣与叠衣设备中展开落地，但仍需配备人工异常处理机制。
+3. <strong>L3：跨空间全身移动操作与触觉精细操作（当前顶级实验室 SOTA 上限）</strong>
+   * <strong>典型任务</strong>：一类是<strong>全身移动操作（Loco-manipulation）</strong>，例如在厨房内走动、清空并重新装填洗碗机并启动（连续 4 分钟、60 步以上动作）；另一类是<strong>视觉遮挡下的精细触觉操作</strong>，例如单手从药板中抠出单颗药片或用注射器精准推注 5 ml 液体。
+   * <strong>当前状态</strong>：顶级实验室已验证闭环演示，并能在未见过的真实房间布局中运行 10 至 15 分钟整理任务，但可靠性、硬件寿命与成本尚不足以支撑大规模无人值守商用。公开的消费级家庭机器人演示中，仍有相当比例依赖人工遥操作辅助。
+4. <strong>L4：完全开放未知环境中的长周期、强记忆、高可靠自主作业（当前核心攻关区）</strong>
+   * <strong>典型任务</strong>：在任意陌生家庭中连续 2 小时独立完成食材整理、备菜、清洁且无需人工复位，或在杂乱维修车间独立拆装非标故障设备。
+   * <strong>主要障碍</strong>：现有模型大多仅基于极短时间窗口（最近几帧）进行马尔可夫式决策，缺乏长时状态记忆；同时，真实部署要求从 95% 提升至 99.9% 以上的长尾可靠性，纯模仿学习在遇到训练集外物理卡死时缺乏因果推演与自主脱困能力。
+5. <strong>L5：高动态、高风险、强安全约束的通用物理作业（远期目标）</strong>
+   * <strong>典型任务</strong>：火灾或地震废墟应急救援（毫秒级躲避坠落物、非结构化地形攀爬与复杂决策）、失能人员贴身照护（极高柔顺力控与零伤害安全边界）。
+   * <strong>当前状态</strong>：处于早期探索阶段，同时受限于低延迟推理算法、物理泛化能力以及灵巧手耐用度、高密度触觉传感成本和工业级功能安全标准。</p>
+<h2 id="4">4. 主流技术路线、核心瓶颈与行业洗牌逻辑</h2>
+<h3 id="41">4.1 三条主流技术路线及适用边界</h3>
+<ol>
+<li><strong>路线一：松耦合的 VLM Agent 编排受限技能（Skill / Tool Invocation）</strong>
+   直接复用通用闭源或开源大参数 VLM，通过任务规划与函数调用接口，依次触发封装好的底层原子技能库或单一任务专用策略模型。该路线适合流程清晰、环境变化集中在高层逻辑与物体组合、对底层连续灵巧操作要求不高的场景，优势是高层规划能力可直接随通用大模型同步升级。</li>
+<li><strong>路线二：端到端统一 VLA 模型（End-to-End VLA）</strong>
+   以预训练 VLM 为主干网络，直接附加轻量级连续动作专家模块，在统一框架中联合训练视觉、语言、本体状态与动作轨迹映射。该路线适合需要高频手眼协调、物体形变复杂且难以人工切分原子技能的灵巧操作场景。</li>
+<li><strong>路线三：紧耦合多频分层 VLA 架构（S2 + S1 + S0）</strong>
+   针对高自由度人形机器人，在特征端到端传递的基础上严格拆分运行频率：System 2（低频 VLM）输出隐状态特征给 System 1（200 Hz 全身视觉-动作策略），再由 System 0（1 kHz 全身控制器）输出底层电机力矩。该路线适合需要边移动边操作、涉及全身重心动态平衡与接触力控协同的复杂本体。</li>
+</ol>
+<h3 id="42">4.2 外层逻辑并不复杂，一线团队真正在解决的四个底层工程瓶颈</h3>
+<p>虽然“高层 VLM 规划 + 底层高频策略执行”的外层架构非常清晰，但一线团队目前集中投入研发资源的难点全部集中在底层闭环中：
+1. <strong>微调阶段的梯度冲突与语义能力退化</strong>
+   直接用高频连续动作数据对预训练 VLM 进行端到端微调时，连续动作回归或流匹配损失产生的反向传播梯度，会迅速破坏 VLM 原有的语言理解与开放词汇视觉特征。前沿方案采用<strong>知识隔离（Knowledge Insulation）</strong> 机制：在训练时截断连续动作专家传回 VLM 主干的梯度，让 VLM 主干仅通过离散动作词元、子任务语义预测和互联网多模态数据进行联合更新，从而在学习运动控制的同时保留开放世界泛化能力。
+2. <strong>异步推理延迟导致的动作块衔接不连续</strong>
+   在动态环境中，等待当前动作块全部执行完再推理下一块会导致响应滞后；如果提前异步推理下一个动作块，新旧动作块在切换时刻又会出现位置或速度跳变，引发机械臂抖动。一线团队正在采用<strong>实时动作块拼接（Real-Time Action Chunking，RTC）</strong> 等推理期算法，在异步生成新动作块时，将正在执行的旧动作块剩余部分作为约束条件进行轨迹平滑引导，同时满足低延迟响应与物理连续性。
+3. <strong>长周期任务的上下文状态跟踪与真机强化学习提纯</strong>
+   仅靠模仿学习难以跨过 95% 到 99.9% 的可靠性门槛，因为示范数据无法穷举所有微小偏差累积导致的失败状态。当前头部团队正在建立<strong>真机离线与在线强化学习（Real-World RL）</strong> 管线，结合价值函数评估与多尺度历史记忆机制，让机器人在真实执行中从失败与人工纠正轨迹里持续迭代，压缩长尾故障率。
+4. <strong>视觉遮挡、触觉缺失与全身动力学耦合</strong>
+   纯视觉输入在手部遮挡、精细插拔或抓取易碎品时无法感知接触力与滑动趋势；在双足本体上，伸手抓握重物会改变全身重心分布。因此，集成掌心相机、指尖高灵敏度触觉传感器以及统一的全身动力学联合训练，是突破精细操作和移动作业上限的必要条件。</p>
+<h3 id="43">4.3 通用多模态基座模型冲击下的行业洗牌逻辑</h3>
+<p>近期行业内围绕“通用大模型（如 GPT-6 级别多模态基座）是否会淘汰所有 VLA 公司”存在激烈争论。从工程第一性原理拆解，这种冲击不会导致具身智能行业整体消失，而是会引发<strong>剧烈的产业链分层与洗牌</strong>：
+1. <strong>会被通用基座直接淘汰的路线</strong>
+   依赖人工在单一场景下长期遥操作采集数据、为每个独立任务过拟合一个小规模专用 VLA 的作坊式路线没有技术复利，违背规模化通用学习规律（The Bitter Lesson）。随着通用多模态大基座的零样本空间理解、长程规划与工具调用能力快速提升，任何缺乏硬件与物理数据闭环、仅靠自研上层规划模型或单一场景演示融资的中间层公司都将被快速替代。
+2. <strong>通用基座无法替代的物理与系统壁垒</strong>
+   * <strong>数据模态鸿沟</strong>：互联网上存在近乎无限的文本、代码与视频数据，但<strong>不存在关节力矩、电机电流、指尖触觉形变与真实物理接触反馈数据</strong>。仅靠互联网视频预训练的大模型能够用语言准确描述操作步骤，却无法直接获知接触瞬间的力矩控制量与防滑微调策略，这部分数据必须通过真实物理交互采集。
+   * <strong>机载高频闭环延迟限制</strong>：云端超大参数模型单次推理延迟通常在数百毫秒至数秒级别，无法直接承担需要 50 Hz 至 200 Hz 实时接触反馈的底层微操与动态平衡，必须由部署在机器人本地算力上的轻量级策略与底层运控完成闭环。
+因此，最终具备长期壁垒的架构模式，是<strong>直接复用或蒸馏最强通用 VLM 作为高层基座，同时将研发资源集中在“机载高频力控与触觉闭环 + 可靠低成本本体硬件 + B 端真实商业现场持续运转产生的物理交互与强化学习数据闭环”</strong>。</p>
+<h2 id="5">5. 核心代表项目</h2>
+<p>以下 4 个核心标杆分别代表了当前不同的技术路线与工程侧重点：
+1. <strong>Physical Intelligence：<span class="arithmatex">\(\pi_0\)</span>、<span class="arithmatex">\(\pi_{0.5}\)</span> 与 <span class="arithmatex">\(\pi_{0.6}\)</span> 系列</strong>
+   * <strong>代表路线</strong>：端到端统一 VLA + 流匹配动作专家 + 真实经验强化学习。
+   * <strong>解决的核心问题</strong>：<span class="arithmatex">\(\pi_0\)</span> 采用 3B 参数的 PaliGemma 作为视觉语言主干，搭配 300M 参数的流匹配动作专家，在 50 步动作块上实现了高精度双臂灵巧操作。<span class="arithmatex">\(\pi_{0.5}\)</span> 引入异构数据共训、显式子任务语义预测与梯度截断知识隔离机制，验证了单一权重模型在完全未见过的真实家庭环境中完成 10 至 15 分钟长周期整理任务的开放泛化能力。<span class="arithmatex">\(\pi_{0.6}\)</span> 进一步引入基于真实运行经验的价值函数与强化学习微调，将工业打包等实际工位的单班次自主率推高至 96% 以上。
+2. <strong>Figure AI：Helix 与 Helix 02</strong>
+   * <strong>代表路线</strong>：商业人形机器人紧耦合多频分层架构（S2 + S1 + S0）。
+   * <strong>解决的核心问题</strong>：初代 Helix 将 7B 参数 VLM（System 2，7–9 Hz）与 80M 参数策略网络（System 1，200 Hz）完全部署在人形机器人机载算力上，通过隐向量传递实现了对上半身 35 个自由度（含灵巧手独立手指）的实时协同控制。2026 年初推出的 Helix 02 增加了运行在 1 kHz 频率的底层全身控制器（System 0），并融合掌心相机与指尖触觉传感器，打通了从视觉与触觉像素到全身关节力矩的闭环，实现了长达 4 分钟、包含 60 余步连续动作的厨房全身移动操作以及精细触觉微操。
+3. <strong>NVIDIA：Isaac GR00T N1</strong>
+   * <strong>代表路线</strong>：开源双系统人形基础模型 + 物理仿真合成数据管线。
+   * <strong>解决的核心问题</strong>：作为开源双系统 VLA 基座（VLM 作为 System 2，Diffusion Transformer 作为 System 1），GR00T N1 重点应对行业普遍面临的数据稀缺与跨本体适配成本问题。它配套了基于物理仿真引擎的大规模合成轨迹生成管线，构建了“人类操作视频 + 仿真合成轨迹 + 真实遥操作数据”的混合训练体系，降低了不同厂商将统一基座微调适配至异构人形硬件的门槛。
+4. <strong>VLAs-as-Tools（由 SayCan / Code-as-Policies 演进而来的混合 Agent 范式）</strong>
+   * <strong>代表路线</strong>：高层通用 VLM Agent 编排 + 底层受限 VLA 技能库。
+   * <strong>解决的核心问题</strong>：早期基于固定脚本 API 的技能调用框架在底层物理操作上过于脆弱，而纯端到端 VLA 在复杂多步骤逻辑推理与异常恢复上表现有限。该范式将经过微调、具有清晰输入输出边界的专用 VLA 策略封装为可执行工具，交由具备强通用推理能力的 VLM Agent 负责目标拆解、状态验证与失败重试，在当前阶段兼顾了规划泛化上限与底层执行可靠性。</p>
+<h2 id="6">6. 长效评估标准</h2>
+<p>未来每隔数月回看该领域的新论文、开源模型或商业演示时，可以通过以下 3 个具体问题快速评估其真实技术含金量：
+1. <strong>分布外（OOD）泛化与真实自主率如何？</strong>
+   核查演示任务是在与训练集高度一致的固定工位与已知物体上录制的，还是在完全未见过的空间布局、未知物体形态以及存在人为动态干扰的条件下零样本自主完成的；同时区分“单次成功剪辑视频”与“跨整班次连续运行的真实自主率”。
+2. <strong>闭环延迟、触觉反馈与异常恢复机制是否完整？</strong>
+   核查系统是否具备本地高频异步闭环控制与力控/触觉反馈，以及在长达 10 分钟以上的长周期任务中发生抓取滑落、物体形变异常或视野遮挡时，模型能否自主检测状态偏差并重新规划恢复，而非停机或依赖人工接管。
+3. <strong>跨本体迁移与新任务扩展的边际数据成本是多少？</strong>
+   评估该架构在部署到一款新硬件或新增一项非标工位任务时，是否仍需要重新雇佣大量人员遥操作数月并单独训练一个隔离模型，还是能够直接复用统一基座，仅通过少量示范轨迹与真实运行中的在线强化学习即可快速收敛至可用水平。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.16.22/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>
