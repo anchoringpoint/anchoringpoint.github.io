@@ -532,3 +532,39 @@
     margin-inline-start: .35rem;
   }
 }
+
+.md-typeset .article-toc {
+  margin: 0 0 1.2rem;
+  padding: 0 .7rem;
+  border: 1px solid var(--blog-border);
+  border-radius: .4rem;
+  background: var(--blog-surface);
+}
+
+.md-typeset .article-toc summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: .42rem;
+  color: var(--blog-accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.md-typeset .article-toc ul {
+  margin-block: .1rem .6rem;
+}
+
+.md-typeset .article-toc li {
+  margin-block: 0;
+}
+
+.md-typeset .article-toc a {
+  display: inline-block;
+  padding-block: .25rem;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-typeset .article-toc {
+    display: none;
+  }
+}
