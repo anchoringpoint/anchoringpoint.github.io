@@ -484,3 +484,51 @@
 .md-sidebar--primary .md-nav[data-md-level="2"] > .md-nav__list > li.md-nav__item--active::before {
   background: var(--blog-accent);
 }
+
+.md-typeset .article-home:first-child {
+  margin-bottom: .65rem;
+}
+
+.md-typeset .article-home:last-child {
+  margin-top: 1.65rem;
+}
+
+.md-typeset .article-home a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .38rem;
+  padding-inline: .62rem;
+  border: 1px solid var(--blog-border);
+  border-radius: .4rem;
+  background: var(--blog-surface);
+  color: var(--blog-accent);
+  font-size: .73rem;
+  font-weight: 650;
+}
+
+.md-typeset .article-home a:hover {
+  border-color: var(--blog-accent);
+  background: var(--blog-banner);
+}
+
+@media screen and (max-width: 76.234375em) {
+  .md-header__button.md-logo {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: .25rem;
+    margin-block: 0;
+  }
+
+  .md-header__button.md-logo::after {
+    content: "首页";
+    font-size: .68rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .md-header__title {
+    margin-inline-start: .35rem;
+  }
+}
