@@ -568,3 +568,8 @@
     display: none;
   }
 }
+
+.md-typeset .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
