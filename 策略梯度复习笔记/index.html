@@ -1,0 +1,1603 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://anchoringpoint.github.io/%E7%AD%96%E7%95%A5%E6%A2%AF%E5%BA%A6%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../RL%E4%B8%AD%E7%9A%84%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81%E7%90%86%E8%A7%A3/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>策略梯度复习笔记 - anchoringpoint's Blog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/blog.css?v=d3bc71bc">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.16.22/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="anchoringpoint&#39;s Blog" class="md-header__button md-logo" aria-label="anchoringpoint's Blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19v-3h8v3zm-4.5-6L2.47 7h4.24l4.96 4.95c.58.59.58 1.55 0 2.12L6.74 19H2.5z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            anchoringpoint's Blog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              策略梯度复习笔记
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  文章
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About Me
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="anchoringpoint&#39;s Blog" class="md-nav__button md-logo" aria-label="anchoringpoint's Blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19v-3h8v3zm-4.5-6L2.47 7h4.24l4.96 4.95c.58.59.58 1.55 0 2.12L6.74 19H2.5z"/></svg>
+
+    </a>
+    anchoringpoint's Blog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文章
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    文章
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12-19
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026-12-19
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    策略梯度复习笔记
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    策略梯度复习笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-a-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. A 和 B 都对，为什么要把概率相加？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 为什么求和可以变成一个 E？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 为什么求和可以变成一个 E？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        采样怎么就自动乘上了概率？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-loss-p-bp-p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Loss 里的 p 已经被 BP 求导了，为什么还有 p？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Loss 里的 p 已经被 BP 求导了，为什么还有 p？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一步，算出完整梯度作为对照
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二步，只对采到的回答做 BP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三步，不用猜 log，先倒推每次该给多少
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-p-p-log-p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 想要 p′ / p，为什么写 log p？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 想要 p′ / p，为什么写 log p？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reinforce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        写成 REINFORCE 的一次更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 只奖对的和只罚错的，为什么期望一样？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reinforce-ppo-grpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 从 REINFORCE 到 PPO 和 GRPO
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 从 REINFORCE 到 PPO 和 GRPO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#baseline-grpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加上 Baseline，就是简化版 GRPO 吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ppo-critic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PPO 有 Critic，还需要终局奖励吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 合上笔记前，试着回答
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RL%E4%B8%AD%E7%9A%84%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81%E7%90%86%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RL中的投机解码理解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12-11
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026-12-11
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E9%9D%9E%E6%9A%B4%E5%8A%9B%E6%B2%9F%E9%80%9A/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非暴力沟通
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%9F%A5%E4%B9%8ETim%E6%9C%AA%E6%9D%A5%E4%B9%8B%E5%85%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    知乎Tim未来之光
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VLA%20%E4%B8%8E%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E6%8E%A7%E5%88%B6%E6%9E%B6%E6%9E%84%E9%A2%86%E5%9F%9F%E6%8A%80%E6%9C%AF%E7%BB%BC%E8%BF%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 与具身智能控制架构领域技术综述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About Me
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-a-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. A 和 B 都对，为什么要把概率相加？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 为什么求和可以变成一个 E？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 为什么求和可以变成一个 E？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        采样怎么就自动乘上了概率？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-loss-p-bp-p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Loss 里的 p 已经被 BP 求导了，为什么还有 p？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Loss 里的 p 已经被 BP 求导了，为什么还有 p？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一步，算出完整梯度作为对照
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二步，只对采到的回答做 BP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三步，不用猜 log，先倒推每次该给多少
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-p-p-log-p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 想要 p′ / p，为什么写 log p？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 想要 p′ / p，为什么写 log p？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reinforce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        写成 REINFORCE 的一次更新
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 只奖对的和只罚错的，为什么期望一样？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reinforce-ppo-grpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 从 REINFORCE 到 PPO 和 GRPO
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 从 REINFORCE 到 PPO 和 GRPO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#baseline-grpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加上 Baseline，就是简化版 GRPO 吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ppo-critic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PPO 有 Critic，还需要终局奖励吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 合上笔记前，试着回答
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  <div class="article-home">
+    <a href=".."><span aria-hidden="true">←</span> 返回首页</a>
+  </div>
+
+  
+  
+  
+    
+  
+  
+  
+  
+    
+                  
+
+
+
+<h1 id="_1">策略梯度复习笔记<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+    <details class="article-toc">
+      <summary>目录</summary>
+      <ul>
+        
+          <li>
+            <a href="#1-a-b">1. A 和 B 都对，为什么要把概率相加？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#2-e">2. 为什么求和可以变成一个 E？</a>
+            <ul>
+          <li>
+            <a href="#_2">采样怎么就自动乘上了概率？</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#3-loss-p-bp-p">3. Loss 里的 p 已经被 BP 求导了，为什么还有 p？</a>
+            <ul>
+          <li>
+            <a href="#_3">第一步，算出完整梯度作为对照</a>
+            
+          </li>
+        
+          <li>
+            <a href="#bp">第二步，只对采到的回答做 BP</a>
+            
+          </li>
+        
+          <li>
+            <a href="#log">第三步，不用猜 log，先倒推每次该给多少</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#4-p-p-log-p">4. 想要 p′ / p，为什么写 log p？</a>
+            <ul>
+          <li>
+            <a href="#reinforce">写成 REINFORCE 的一次更新</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#5">5. 只奖对的和只罚错的，为什么期望一样？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#6-reinforce-ppo-grpo">6. 从 REINFORCE 到 PPO 和 GRPO</a>
+            <ul>
+          <li>
+            <a href="#baseline-grpo">加上 Baseline，就是简化版 GRPO 吗？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#ppo-critic">PPO 有 Critic，还需要终局奖励吗？</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#7">7. 合上笔记前，试着回答</a>
+            
+          </li>
+        
+      </ul>
+    </details>
+    
+<div class="admonition summary">
+<p class="admonition-title">先记住两个问题</p>
+<p><strong>采样</strong>决定一条回答在这一批里出现几次。<strong>反向传播（BP）</strong> 决定它每出现一次，贡献多大的梯度。</p>
+<p>用 <span class="arithmatex">\(-\!R\log p\)</span> 做损失，能让这两部分合起来，在平均意义上得到我们想算的损失梯度。</p>
+</div>
+<p>最容易卡住的地方可以直接跳到 <a href="#3-loss-p-bp-p">3. Loss 里的 p 已经被 BP 求导了，为什么还有 p？</a>。理解后再看 <a href="#6-reinforce-ppo-grpo">6. 从 REINFORCE 到 PPO 和 GRPO</a>。</p>
+<h2 id="1-a-b">1. A 和 B 都对，为什么要把概率相加？<a class="headerlink" href="#1-a-b" title="Permanent link">&para;</a></h2>
+<p>同一道题，模型每次只生成一条回答。为方便手算，假设只有三种可能。用 <span class="arithmatex">\(p(y)\)</span> 简写当前模型生成回答 <span class="arithmatex">\(y\)</span> 的概率 <span class="arithmatex">\(\pi_\theta(y\mid x)\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th>回答</th>
+<th style="text-align: right;">概率 <span class="arithmatex">\(p\)</span></th>
+<th style="text-align: right;">奖励 <span class="arithmatex">\(R\)</span></th>
+<th style="text-align: right;">概率对参数的导数 <span class="arithmatex">\(p'\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 正确</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+0.06</td>
+</tr>
+<tr>
+<td>B 正确</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+0.06</td>
+</tr>
+<tr>
+<td>C 错误</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−0.12</td>
+</tr>
+</tbody>
+</table>
+<p>生成 A 或 B 都算成功，所以单次成功率为 <span class="arithmatex">\(0.60+0.10=70\%\)</span>。
+只把 A 提到 100% 当然可以满分。但如果 A 从 60% 涨到 70%，B 从 10% 降到 0%，总正确率一点没变。我们关心的是<strong>所有正确回答的总概率</strong>。</p>
+<h2 id="2-e">2. 为什么求和可以变成一个 E？<a class="headerlink" href="#2-e" title="Permanent link">&para;</a></h2>
+<div class="arithmatex">\[
+J(\theta)=\mathbb E_{y\sim\pi_\theta}[R(y)]
+=\sum_y p(y)R(y)
+\]</div>
+<p>从右下角开始读。<span class="arithmatex">\(y\sim\pi_\theta\)</span> 表示按当前模型的分布抽一条回答，方括号里的 <span class="arithmatex">\(R(y)\)</span> 是这条回答的得分，<span class="arithmatex">\(\mathbb E\)</span> 表示按概率求平均。
+代入表格，期望奖励就是 <span class="arithmatex">\(0.60\times1+0.10\times1+0.30\times0=0.70\)</span>。</p>
+<h3 id="_2">采样怎么就自动乘上了概率？<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>假设采 100 次，恰好出现 60 个 A、10 个 B、30 个 C。给每条回答算一个数 <span class="arithmatex">\(f(y)\)</span>，把相同项合并：</p>
+<div class="arithmatex">\[
+\frac{60f(A)+10f(B)+30f(C)}{100}
+=0.60f(A)+0.10f(B)+0.30f(C)
+\]</div>
+<p><strong>你只做了求平均。权重来自每条回答出现的次数。</strong> 这里特意让频率等于真实概率。实际采样会波动，只有在期望意义上才能保证一致。</p>
+<h2 id="3-loss-p-bp-p">3. Loss 里的 p 已经被 BP 求导了，为什么还有 p？<a class="headerlink" href="#3-loss-p-bp-p" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">当时的疑惑</p>
+<p>如果直接把概率放进 Loss，BP 自然就能求出概率的梯度。为什么还要取 log？</p>
+</div>
+<h3 id="_3">第一步，算出完整梯度作为对照<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>只看模型里的一个参数 <span class="arithmatex">\(\theta\)</span>。假设它增加 0.01 后，A 和 B 的概率各增加约 0.0006，C 减少约 0.0012。A 和 B 的概率变化率都约为 <span class="arithmatex">\(0.0006/0.01=0.06\)</span>。实际训练时，自动微分可以直接算这个导数。
+正确率从 0.7000 增加到 0.7012，所以它的变化率约为 <span class="arithmatex">\(0.0012/0.01=0.12\)</span>。也可以直接求导：</p>
+<div class="arithmatex">\[
+J=p(A)+p(B)
+\quad\Longrightarrow\quad
+J'=p'(A)+p'(B)=0.06+0.06=0.12
+\]</div>
+<p><strong>如果能遍历所有回答，你原来的想法完全成立。</strong> 直接对 <span class="arithmatex">\(L=-[p(A)+p(B)]\)</span> 做 BP，损失梯度就是 <span class="arithmatex">\(-0.12\)</span>。下面统一写奖励上升方向，方便比较。</p>
+<h3 id="bp">第二步，只对采到的回答做 BP<a class="headerlink" href="#bp" title="Permanent link">&para;</a></h3>
+<p>假设每条用 <span class="arithmatex">\(-R(y)p(y)\)</span> 做损失。每次求导都对，但现在 A 被算了 60 次，B 只被算了 10 次。</p>
+<table>
+<thead>
+<tr>
+<th>回答</th>
+<th style="text-align: right;">次数</th>
+<th style="text-align: right;">每次贡献 <span class="arithmatex">\(Rp'\)</span></th>
+<th style="text-align: right;">对样本平均的贡献</th>
+<th style="text-align: right;">完整梯度中应有的贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.036</td>
+<td style="text-align: right;">0.060</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.060</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>0.042</strong></td>
+<td style="text-align: right;"><strong>0.120</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">两个 p 分别在哪里？</p>
+<p>BP 已经把单条损失里的 <span class="arithmatex">\(p\)</span> 求导成了 <span class="arithmatex">\(p'\)</span>。但这批数据里依旧有 60 个 A、10 个 B。离散采样时选中了哪条回答，在这次反向传播中是固定的。</p>
+<p>计算平均奖励时，正好需要这份频率权重。计算完整梯度时，目标是把每个不同回答的 <span class="arithmatex">\(Rp'\)</span> 各加一次。直接对采样得到的 <span class="arithmatex">\(Rp'\)</span> 求平均，会让高频回答多占一份权重。</p>
+</div>
+<h3 id="log">第三步，不用猜 log，先倒推每次该给多少<a class="headerlink" href="#log" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A 占 60%，希望平均贡献 0.06，每次就该给 <span class="arithmatex">\(0.06/0.60=0.10\)</span>。</li>
+<li>B 占 10%，希望平均贡献 0.06，每次就该给 <span class="arithmatex">\(0.06/0.10=0.60\)</span>。</li>
+</ul>
+<p>验算：</p>
+<div class="arithmatex">\[
+\frac{60\times0.10+10\times0.60+30\times0}{100}=0.12
+\]</div>
+<p>现在需要的单次贡献已经明确了，就是 <span class="arithmatex">\(R\,p'/p\)</span>。这时才用到 log。</p>
+<h2 id="4-p-p-log-p">4. 想要 p′ / p，为什么写 log p？<a class="headerlink" href="#4-p-p-log-p" title="Permanent link">&para;</a></h2>
+<p>根据链式法则，外层 log 求导给 <span class="arithmatex">\(1/p\)</span>，内层概率求导给 <span class="arithmatex">\(p'\)</span>。</p>
+<div class="arithmatex">\[
+\frac{d}{d\theta}\log p=\frac{1}{p}\frac{dp}{d\theta}
+\]</div>
+<p>把一个参数换成全部参数，导数就写成梯度 <span class="arithmatex">\(\nabla_\theta\)</span>。下面每一项的来源都能对应上：</p>
+<div class="arithmatex">\[
+\sum_y
+\underbrace{p(y)}_{\text{采样权重}}
+R(y)
+\underbrace{\frac{\nabla_\theta p(y)}{p(y)}}_{\text{对 log p 做 BP}}
+=
+\sum_y R(y)\nabla_\theta p(y)
+\]</div>
+<p>这里假设按当前策略采样，固定回答的奖励不直接依赖参数。等式说的是完整期望。单个批次的结果仍可能偏离 0.12。</p>
+<div class="admonition tip">
+<p class="admonition-title">容易记反的一点</p>
+<p>A 和 B 的最终贡献相同，是因为例子里它们的概率导数恰好相同。log 修正采样频率带来的额外权重，并不强制所有正确回答贡献相同。</p>
+</div>
+<h3 id="reinforce">写成 REINFORCE 的一次更新<a class="headerlink" href="#reinforce" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[
+L_{\text{sample}}=-\frac1N\sum_{i=1}^{N}R(y_i)\log\pi_\theta(y_i\mid x)
+\]</div>
+<p>这是为 BP 构造的采样损失。我们要匹配的是它的<strong>期望梯度</strong>，损失值本身无须等于负正确率。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># PyTorch 风格伪代码。采样和计算 logp 之间不更新参数。</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">sample</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+    <span class="n">reward</span> <span class="o">=</span> <span class="n">verifier</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="c1"># 只对回答中的有效 token 求和，排除提示词和 padding</span>
+<span class="n">logp</span> <span class="o">=</span> <span class="n">token_log_probs</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">reward</span> <span class="o">*</span> <span class="n">logp</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+</code></pre></div>
+<ul>
+<li><strong>sum 沿 Token 维度。</strong> 一条回答的概率是每一步条件概率的乘积，取 log 后连乘变成相加。</li>
+<li><strong>mean 沿回答维度。</strong> 对各条采样回答的贡献求平均，估计期望梯度。</li>
+</ul>
+<h2 id="5">5. 只奖对的和只罚错的，为什么期望一样？<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>令 <span class="arithmatex">\(q=p(A)+p(B)\)</span>，那么 <span class="arithmatex">\(p(C)=1-q\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align: right;">正确奖励</th>
+<th style="text-align: right;">错误奖励</th>
+<th>期望奖励</th>
+<th style="text-align: right;">当前导数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positive-only</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td><span class="arithmatex">\(q\)</span></td>
+<td style="text-align: right;">0.12</td>
+</tr>
+<tr>
+<td>Negative-only</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−1</td>
+<td><span class="arithmatex">\(-(1-q)=q-1\)</span></td>
+<td style="text-align: right;">0.12</td>
+</tr>
+<tr>
+<td>Both</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−1</td>
+<td><span class="arithmatex">\(2q-1\)</span></td>
+<td style="text-align: right;">0.24</td>
+</tr>
+</tbody>
+</table>
+<p>减去常数 1 不改变导数。但每次采到的梯度可能完全不同。</p>
+<table>
+<thead>
+<tr>
+<th>采到的回答</th>
+<th style="text-align: right;">Positive-only 单次贡献</th>
+<th style="text-align: right;">Negative-only 单次贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;"><span class="arithmatex">\(0.06/0.60=0.10\)</span></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;"><span class="arithmatex">\(0.06/0.10=0.60\)</span></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="arithmatex">\(-(-0.12)/0.30=0.40\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>两列按概率加权后都是 0.12，但波动不同。有限批次、Adam 的二阶矩、裁剪和下一轮采样分布的变化，都可能让训练轨迹分开。哪一种方差更小取决于具体分布和梯度。</p>
+<h2 id="6-reinforce-ppo-grpo">6. 从 REINFORCE 到 PPO 和 GRPO<a class="headerlink" href="#6-reinforce-ppo-grpo" title="Permanent link">&para;</a></h2>
+<h3 id="baseline-grpo">加上 Baseline，就是简化版 GRPO 吗？<a class="headerlink" href="#baseline-grpo" title="Permanent link">&para;</a></h3>
+<p>可以从这个角度入门。把 <span class="arithmatex">\(R\)</span> 换成 <span class="arithmatex">\(A=R-b\)</span>，这里的 <span class="arithmatex">\(A\)</span> 表示优势值 Advantage，衡量实际表现比预期好多少。
+若 <span class="arithmatex">\(b\)</span> 只依赖当前状态、不依赖当前动作，且策略更新时把它当常数，减去它不改变标准策略梯度的期望。合适的 <span class="arithmatex">\(b\)</span> 能降低方差。</p>
+<table>
+<thead>
+<tr>
+<th>典型做法</th>
+<th>拿什么作比较</th>
+<th>如何分配信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REINFORCE</td>
+<td>直接用终局奖励</td>
+<td>整条回答共享 <span class="arithmatex">\(R\)</span></td>
+</tr>
+<tr>
+<td>REINFORCE + Baseline</td>
+<td>参考值 <span class="arithmatex">\(b\)</span></td>
+<td>使用 <span class="arithmatex">\(R-b\)</span></td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>同题多条回答的平均奖励</td>
+<td>常按组内标准差缩放，整条回答共享优势值</td>
+</tr>
+<tr>
+<td>PPO + Critic</td>
+<td>当前前缀的预期未来收益</td>
+<td>常用 GAE 逐 Token 估计优势值</td>
+</tr>
+</tbody>
+</table>
+<p>GRPO 的组均值包含样本自身，标准差也依赖样本，不能直接套用固定 Baseline 的无偏结论。若全组同分，组内相对奖励就没有梯度信号。</p>
+<h3 id="ppo-critic">PPO 有 Critic，还需要终局奖励吗？<a class="headerlink" href="#ppo-critic" title="Permanent link">&para;</a></h3>
+<p><strong>PPO 可以仍然只在结尾打分。</strong> Critic 根据当前前缀预测未来收益。假设某步之后预测成功率从 80% 降到 30%，中间奖励是 0，折扣为 1，那么当步的 TD 误差为：</p>
+<div class="arithmatex">\[
+\delta_t=r_t+\gamma V(s_{t+1})-V(s_t)=0+0.30-0.80=-0.50
+\]</div>
+<p>GAE 还会综合后续误差。这个预测并不能证明验证器已经判定该步犯错。</p>
+<div class="admonition summary">
+<p class="admonition-title">分清两件事</p>
+<p>Baseline 和 Critic 帮你判断这次选择比预期好多少。PPO 和常见 GRPO 里的新旧策略概率比与 Clip，用于调节复用旧样本时的更新激励。</p>
+</div>
+<h2 id="7">7. 合上笔记前，试着回答<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>A 出现频率是 B 的 6 倍，B 每次的梯度一定要大 6 倍吗？</summary>
+<p>不一定。本例中两者奖励和概率导数相同，所以才是 6 倍。一般要看 <span class="arithmatex">\(R\,p'/p\)</span> 的完整结果。</p>
+</details>
+<details class="question">
+<summary>如果能列出所有回答及其奖励，还需要 log 才能求出梯度吗？</summary>
+<p>不需要。直接对完整目标 <span class="arithmatex">\(\sum_y p(y)R(y)\)</span> 求导即可。log 让我们在只采到部分回答时也能无偏地估计目标梯度。</p>
+</details>
+<details class="question">
+<summary>这一批没采到 B，log 能补出 B 的梯度吗？</summary>
+<p>不能。它只调整已经出现的样本的贡献，保证长期平均正确。想让每一批都更可靠，还要考虑采样量、探索和方差。</p>
+</details>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+  
+  
+  <div class="article-home">
+    <a href=".."><span aria-hidden="true">←</span> 返回首页</a>
+  </div>
+
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "toc.follow", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.16.22/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>
