@@ -1,0 +1,3256 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://anchoringpoint.github.io/GPU%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../%E7%AD%96%E7%95%A5%E6%A2%AF%E5%BA%A6%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>GPU性能优化 - anchoringpoint's Blog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/blog.css?v=bd842257">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.16.22/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gpu" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="anchoringpoint&#39;s Blog" class="md-header__button md-logo" aria-label="anchoringpoint's Blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19v-3h8v3zm-4.5-6L2.47 7h4.24l4.96 4.95c.58.59.58 1.55 0 2.12L6.74 19H2.5z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            anchoringpoint's Blog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              GPU性能优化
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  文章
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About Me
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="anchoringpoint&#39;s Blog" class="md-nav__button md-logo" aria-label="anchoringpoint's Blog" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19v-3h8v3zm-4.5-6L2.47 7h4.24l4.96 4.95c.58.59.58 1.55 0 2.12L6.74 19H2.5z"/></svg>
+
+    </a>
+    anchoringpoint's Blog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文章
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    文章
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12-20
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026-12-20
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU性能优化
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU性能优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、首先理解 GPU 是怎么工作的
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、首先理解 GPU 是怎么工作的">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-sm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. SM 是什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-threadwarpblockgrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Thread、Warp、Block、Grid 是什么关系？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、这道题究竟在优化什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、这道题究竟在优化什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-decode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Decode 为什么特别难优化？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 用算术强度理解这个问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kimi-linear-moe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、Kimi-Linear 和 MoE 又是什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、Kimi-Linear 和 MoE 又是什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-moe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. MoE 如何工作？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-gu-s_down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 帖子中的 gu 和 s_down 是什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、核心问题：为什么 SM 会负载不均衡？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、核心问题：为什么 SM 会负载不均衡？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 程序员把工作静态分成了两组
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 为什么两组任务的耗时差那么多？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 为什么两组任务的耗时差那么多？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原因一：任务本身的数据量差距很大
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l2-cache-dram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原因二：L2 Cache 和 DRAM 的速度不同
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-sm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 用时间轴理解 SM 空闲
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpu-sm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、为什么 GPU 不自动让空闲的 SM 帮忙？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、为什么 GPU 不自动让空闲的 SM 帮忙？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        普通 Kernel 的情况
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#megakernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Megakernel 的情况
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sm_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、如何解决 SM 不均衡？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="六、如何解决 SM 不均衡？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sm_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方案一：重新分配 SM 数量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sm_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方案二：让所有 SM 都参与主要任务
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dynamic-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方案三：动态任务队列（Dynamic Scheduling）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#megakernel_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        七、为什么还要设计 Megakernel？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="七、为什么还要设计 Megakernel？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-kernel-launch-overhead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Kernel Launch Overhead
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 中间数据反复读写
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 小算子无法充分利用 GPU
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#387-mb-register-spills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        八、38.7 MB Register Spills 是什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="八、38.7 MB Register Spills 是什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 寄存器为什么会溢出？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-80" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 为什么是每个线程 80 个寄存器？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#209m-shared-memory-bank-conflicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        九、20.9M Shared Memory Bank Conflicts 是什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="九、20.9M Shared Memory Bank Conflicts 是什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-shared-memory-32-bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Shared Memory 内部有 32 个 Bank
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 什么情况下发生冲突？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 如何解决？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warp-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十、Warp Divergence 为什么会造成死锁？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-cache-microbenchmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十一、为什么要专门写 L2 Cache Microbenchmark？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3370x-3248x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十二、为什么 33.70x 反而不如 32.48x？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十三、如何从整体上理解这次优化？
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12-19
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026-12-19
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%AD%96%E7%95%A5%E6%A2%AF%E5%BA%A6%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    策略梯度复习笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RL%E4%B8%AD%E7%9A%84%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81%E7%90%86%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RL中的投机解码理解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12-11
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026-12-11
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E9%9D%9E%E6%9A%B4%E5%8A%9B%E6%B2%9F%E9%80%9A/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非暴力沟通
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%9F%A5%E4%B9%8ETim%E6%9C%AA%E6%9D%A5%E4%B9%8B%E5%85%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    知乎Tim未来之光
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VLA%20%E4%B8%8E%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E6%8E%A7%E5%88%B6%E6%9E%B6%E6%9E%84%E9%A2%86%E5%9F%9F%E6%8A%80%E6%9C%AF%E7%BB%BC%E8%BF%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 与具身智能控制架构领域技术综述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About Me
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、首先理解 GPU 是怎么工作的
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、首先理解 GPU 是怎么工作的">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-sm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. SM 是什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-threadwarpblockgrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Thread、Warp、Block、Grid 是什么关系？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、这道题究竟在优化什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、这道题究竟在优化什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-decode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Decode 为什么特别难优化？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 用算术强度理解这个问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kimi-linear-moe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、Kimi-Linear 和 MoE 又是什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、Kimi-Linear 和 MoE 又是什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-moe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. MoE 如何工作？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-gu-s_down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 帖子中的 gu 和 s_down 是什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、核心问题：为什么 SM 会负载不均衡？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、核心问题：为什么 SM 会负载不均衡？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 程序员把工作静态分成了两组
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 为什么两组任务的耗时差那么多？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 为什么两组任务的耗时差那么多？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原因一：任务本身的数据量差距很大
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l2-cache-dram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原因二：L2 Cache 和 DRAM 的速度不同
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-sm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 用时间轴理解 SM 空闲
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpu-sm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、为什么 GPU 不自动让空闲的 SM 帮忙？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、为什么 GPU 不自动让空闲的 SM 帮忙？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        普通 Kernel 的情况
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#megakernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Megakernel 的情况
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sm_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、如何解决 SM 不均衡？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="六、如何解决 SM 不均衡？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sm_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方案一：重新分配 SM 数量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sm_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方案二：让所有 SM 都参与主要任务
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dynamic-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方案三：动态任务队列（Dynamic Scheduling）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#megakernel_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        七、为什么还要设计 Megakernel？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="七、为什么还要设计 Megakernel？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-kernel-launch-overhead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Kernel Launch Overhead
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 中间数据反复读写
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 小算子无法充分利用 GPU
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#387-mb-register-spills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        八、38.7 MB Register Spills 是什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="八、38.7 MB Register Spills 是什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 寄存器为什么会溢出？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-80" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 为什么是每个线程 80 个寄存器？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#209m-shared-memory-bank-conflicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        九、20.9M Shared Memory Bank Conflicts 是什么？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="九、20.9M Shared Memory Bank Conflicts 是什么？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-shared-memory-32-bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Shared Memory 内部有 32 个 Bank
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 什么情况下发生冲突？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 如何解决？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warp-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十、Warp Divergence 为什么会造成死锁？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-cache-microbenchmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十一、为什么要专门写 L2 Cache Microbenchmark？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3370x-3248x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十二、为什么 33.70x 反而不如 32.48x？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十三、如何从整体上理解这次优化？
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  <div class="article-home">
+    <a href=".."><span aria-hidden="true">←</span> 返回首页</a>
+  </div>
+
+  
+  
+  
+  
+  
+  
+    
+                  
+
+
+
+  <h1>GPU性能优化</h1>
+    <details class="article-toc">
+      <summary>目录</summary>
+      <ul>
+        
+          <li>
+            <a href="#gpu">一、首先理解 GPU 是怎么工作的</a>
+            <ul>
+          <li>
+            <a href="#1-sm">1. SM 是什么？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#2-threadwarpblockgrid">2. Thread、Warp、Block、Grid 是什么关系？</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#_1">二、这道题究竟在优化什么？</a>
+            <ul>
+          <li>
+            <a href="#1-decode">1. Decode 为什么特别难优化？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#2">2. 用算术强度理解这个问题</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#kimi-linear-moe">三、Kimi-Linear 和 MoE 又是什么？</a>
+            <ul>
+          <li>
+            <a href="#1-moe">1. MoE 如何工作？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#2-gu-s_down">2. 帖子中的 gu 和 s_down 是什么？</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#sm">四、核心问题：为什么 SM 会负载不均衡？</a>
+            <ul>
+          <li>
+            <a href="#1">1. 程序员把工作静态分成了两组</a>
+            
+          </li>
+        
+          <li>
+            <a href="#2_1">2. 为什么两组任务的耗时差那么多？</a>
+            <ul>
+          <li>
+            <a href="#_2">原因一：任务本身的数据量差距很大</a>
+            
+          </li>
+        
+          <li>
+            <a href="#l2-cache-dram">原因二：L2 Cache 和 DRAM 的速度不同</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#3-sm">3. 用时间轴理解 SM 空闲</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#gpu-sm">五、为什么 GPU 不自动让空闲的 SM 帮忙？</a>
+            <ul>
+          <li>
+            <a href="#kernel">普通 Kernel 的情况</a>
+            
+          </li>
+        
+          <li>
+            <a href="#megakernel">Megakernel 的情况</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#sm_1">六、如何解决 SM 不均衡？</a>
+            <ul>
+          <li>
+            <a href="#sm_2">方案一：重新分配 SM 数量</a>
+            
+          </li>
+        
+          <li>
+            <a href="#sm_3">方案二：让所有 SM 都参与主要任务</a>
+            
+          </li>
+        
+          <li>
+            <a href="#dynamic-scheduling">方案三：动态任务队列（Dynamic Scheduling）</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#megakernel_1">七、为什么还要设计 Megakernel？</a>
+            <ul>
+          <li>
+            <a href="#1-kernel-launch-overhead">1. Kernel Launch Overhead</a>
+            
+          </li>
+        
+          <li>
+            <a href="#2_2">2. 中间数据反复读写</a>
+            
+          </li>
+        
+          <li>
+            <a href="#3-gpu">3. 小算子无法充分利用 GPU</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#387-mb-register-spills">八、38.7 MB Register Spills 是什么？</a>
+            <ul>
+          <li>
+            <a href="#1_1">1. 寄存器为什么会溢出？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#2-80">2. 为什么是每个线程 80 个寄存器？</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#209m-shared-memory-bank-conflicts">九、20.9M Shared Memory Bank Conflicts 是什么？</a>
+            <ul>
+          <li>
+            <a href="#1-shared-memory-32-bank">1. Shared Memory 内部有 32 个 Bank</a>
+            
+          </li>
+        
+          <li>
+            <a href="#2_3">2. 什么情况下发生冲突？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#3">3. 如何解决？</a>
+            
+          </li>
+        </ul>
+          </li>
+        
+          <li>
+            <a href="#warp-divergence">十、Warp Divergence 为什么会造成死锁？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#l2-cache-microbenchmark">十一、为什么要专门写 L2 Cache Microbenchmark？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#3370x-3248x">十二、为什么 33.70x 反而不如 32.48x？</a>
+            
+          </li>
+        
+          <li>
+            <a href="#_3">十三、如何从整体上理解这次优化？</a>
+            
+          </li>
+        
+      </ul>
+    </details>
+    
+
+<p>为什么一张拥有大量计算单元的 GPU，明明有很多工作要做，却还有 13% 的 SM 在旁边闲着？为什么把多个算子融合起来，反而会产生一些新的性能问题？
+我们从底层开始讲，逐步还原这个优化过程。</p>
+<h2 id="gpu">一、首先理解 GPU 是怎么工作的<a class="headerlink" href="#gpu" title="Permanent link">&para;</a></h2>
+<h3 id="1-sm">1. SM 是什么？<a class="headerlink" href="#1-sm" title="Permanent link">&para;</a></h3>
+<p>SM（Streaming Multiprocessor，流式多处理器）可以粗略理解成 GPU 内部一个能够独立执行任务的计算单元。
+以帖子中的 RTX PRO 6000 Blackwell 为例，按照帖子给出的配置，它有 <strong>188 个 SM</strong>。
+每个 SM 内部又有许多计算和存储资源。</p>
+<figure class="article-diagram">
+<p><a href="../assets/gpu-performance/diagram-1.svg" title="查看大图"><img alt="RTX PRO 6000 Blackwell 的 SM 与存储结构" src="../assets/gpu-performance/diagram-1.svg" /></a></p>
+<figcaption><a href="../assets/gpu-performance/diagram-1.svg">查看大图</a></figcaption>
+</figure>
+<p>可以把 GPU 想象成一家拥有 188 个车间的工厂：</p>
+<table>
+<thead>
+<tr>
+<th>GPU 概念</th>
+<th>工厂类比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU</td>
+<td>整个工厂</td>
+</tr>
+<tr>
+<td>SM</td>
+<td>一个车间</td>
+</tr>
+<tr>
+<td>CUDA Core</td>
+<td>工人</td>
+</tr>
+<tr>
+<td>Tensor Core</td>
+<td>专用矩阵计算设备</td>
+</tr>
+<tr>
+<td>Register</td>
+<td>工人手里的工具</td>
+</tr>
+<tr>
+<td>Shared Memory</td>
+<td>车间内部工作台</td>
+</tr>
+<tr>
+<td>L2 Cache</td>
+<td>工厂公共仓库</td>
+</tr>
+<tr>
+<td>DRAM</td>
+<td>外部大型仓库</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>一份生产任务</td>
+</tr>
+</tbody>
+</table>
+<p>GPU 性能优化的一个重要目标，就是让尽可能多的车间一直有活干，同时减少等待原材料的时间。</p>
+<h3 id="2-threadwarpblockgrid">2. Thread、Warp、Block、Grid 是什么关系？<a class="headerlink" href="#2-threadwarpblockgrid" title="Permanent link">&para;</a></h3>
+<p>CUDA 中有以下几个层级：</p>
+<figure class="article-diagram">
+<p><a href="../assets/gpu-performance/diagram-2.svg" title="查看大图"><img alt="CUDA 的 Grid、Block、Warp 与 Thread 层级" src="../assets/gpu-performance/diagram-2.svg" /></a></p>
+<figcaption><a href="../assets/gpu-performance/diagram-2.svg">查看大图</a></figcaption>
+</figure>
+<p>假设我们启动一个 CUDA Kernel：</p>
+<div class="highlight"><pre><span></span><code><span class="n">my_kernel</span><span class="o">&lt;&lt;&lt;</span><span class="mi">188</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="o">&gt;&gt;&gt;</span><span class="p">();</span>
+</code></pre></div>
+<p>意味着：</p>
+<ul>
+<li>188 个 Block（线程块）</li>
+<li>每个 Block 有 256 个线程</li>
+<li>每个 Block 有 8 个 Warp（线程束）</li>
+<li>总共 48,128 个线程</li>
+</ul>
+<p>其中：</p>
+<ul>
+<li><strong>Thread</strong> 是编程层面最小的执行单位。</li>
+<li><strong>Warp</strong> 是 GPU 调度和执行指令的基本单位，包含 32 个线程。</li>
+<li><strong>Block</strong> 是分配给 SM 的基本任务单位。</li>
+<li><strong>Grid</strong> 是一次 Kernel 启动中的所有 Block。</li>
+</ul>
+<p>一个 Block 在执行期间通常都留在同一个 SM 上，一个 SM 可以同时驻留多个 Block，具体取决于寄存器、共享内存等资源。<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html?utm_source=chatgpt.com">CUDA Programming Guide</a>
+这也是理解后面 SM 不均衡的基础。</p>
+<h2 id="_1">二、这道题究竟在优化什么？<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>帖子中的任务叫 <strong>KernelBench-Mega</strong>。
+要求将一个四层 Kimi-Linear 模型的单步 Decode，全部融合进一次 GPU Kernel 启动中。</p>
+<h3 id="1-decode">1. Decode 为什么特别难优化？<a class="headerlink" href="#1-decode" title="Permanent link">&para;</a></h3>
+<p>LLM 推理分成两个阶段。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Prefill</th>
+<th>Decode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作内容</td>
+<td>处理输入提示词</td>
+<td>生成下一个 token</td>
+</tr>
+<tr>
+<td>一次处理</td>
+<td>大量 token</td>
+<td>每条序列通常一个 token</td>
+</tr>
+<tr>
+<td>主要计算</td>
+<td>矩阵乘矩阵 GEMM</td>
+<td>小 batch 下接近矩阵乘向量 GEMV</td>
+</tr>
+<tr>
+<td>权重复用</td>
+<td>高</td>
+<td>低</td>
+</tr>
+<tr>
+<td>常见瓶颈</td>
+<td>计算能力</td>
+<td>显存带宽、延迟</td>
+</tr>
+<tr>
+<td>优化目标</td>
+<td>吞吐量</td>
+<td>单步延迟</td>
+</tr>
+</tbody>
+</table>
+<p>举个例子，假设有一个权重矩阵：</p>
+<div class="arithmatex">\[
+W\in \mathbb{R}^{4096\times4096}
+\]</div>
+<p>使用 FP16 存储，需要 32 MiB。
+<strong>Prefill 阶段</strong>，假设同时处理 1024 个 token：</p>
+<div class="arithmatex">\[
+Y_{1024\times4096}
+=
+X_{1024\times4096}
+W_{4096\times4096}
+\]</div>
+<p>同一份权重可以被大量 token 重复使用。
+<strong>Decode 阶段</strong>，假设 batch size = 1：</p>
+<div class="arithmatex">\[
+Y_{1\times4096}
+=
+X_{1\times4096}
+W_{4096\times4096}
+\]</div>
+<p>依然需要读取整份权重，却只计算一个 token。
+这时候 GPU 经常是计算单元已经准备好了，数据还没从显存送过来。
+这就叫 <strong>Memory Bound（内存带宽受限）</strong>。小批量 Decode 中，权重和 KV Cache 的读取都可能成为瓶颈。<a href="https://developer.nvidia.com/blog/co-designing-ai-model-attention-for-fast-interactive-long-context-inference?utm_source=chatgpt.com">NVIDIA Technical Blog</a></p>
+<h3 id="2">2. 用算术强度理解这个问题<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>算术强度（Arithmetic Intensity）的定义是：</p>
+<div class="arithmatex">\[
+AI=\frac{\text{浮点运算次数}}{\text{读取和写入的字节数}}
+\]</div>
+<p>对于刚才的 FP16 矩阵向量乘法，忽略输入输出流量：</p>
+<div class="arithmatex">\[
+AI\approx
+\frac{2\times4096^2}{2\times4096^2}
+=1\ FLOP/Byte
+\]</div>
+<p>也就是说，平均每读取一个字节，只进行一次浮点运算。
+假设某个 GPU：</p>
+<ul>
+<li>计算能力为 500 TFLOPS</li>
+<li>显存带宽为 2 TB/s</li>
+</ul>
+<p>根据 Roofline 模型：</p>
+<div class="arithmatex">\[
+P_{\max}=\min(P_{\text{compute}},BW\times AI)
+\]</div>
+<p>那么这个算子理论上只能达到：</p>
+<div class="arithmatex">\[
+2\ TB/s\times1=2\ TFLOPS
+\]</div>
+<p>仅占峰值算力的 <strong>0.4%</strong>。
+即使换成 4-bit 权重，忽略量化元数据和解量化成本，算术强度也只有约 4 FLOP/Byte。
+所以 Decode 优化中，减少数据搬运、充分利用缓存、隐藏访存延迟往往非常重要。</p>
+<h2 id="kimi-linear-moe">三、Kimi-Linear 和 MoE 又是什么？<a class="headerlink" href="#kimi-linear-moe" title="Permanent link">&para;</a></h2>
+<p>这道题包含四层网络：</p>
+<figure class="article-diagram">
+<p><a href="../assets/gpu-performance/diagram-3.svg" title="查看大图"><img alt="Kimi-Linear 的四层结构" src="../assets/gpu-performance/diagram-3.svg" /></a></p>
+<figcaption><a href="../assets/gpu-performance/diagram-3.svg">查看大图</a></figcaption>
+</figure>
+<p>其中：</p>
+<ul>
+<li><strong>KDA（Kimi Delta Attention）</strong>：一种线性注意力机制，通过更新固定大小的状态来处理历史信息。</li>
+<li><strong>MLA（Multi-head Latent Attention）</strong>：多头潜在注意力，通过压缩 KV 表示减少缓存开销。</li>
+<li><strong>MoE（Mixture of Experts）</strong>：混合专家网络，根据输入选择部分专家参与计算。</li>
+</ul>
+<p>这里重点讲 MoE，因为帖子中的 SM 不均衡就发生在 MoE 计算过程中。</p>
+<h3 id="1-moe">1. MoE 如何工作？<a class="headerlink" href="#1-moe" title="Permanent link">&para;</a></h3>
+<p>普通 Transformer 的 FFN 通常只有一套权重。
+MoE 则有多套 FFN，每一套称为一个 Expert。
+同一基准公开的其他实现中，配置包含 64 个路由专家、8 个激活专家和 1 个共享专家，隐藏维度为 2304，专家中间维度为 1024。<a href="https://kernelbench.com/runs/rtxpro6000/20261117_133406_codex_gpt-6.2-astra_02_kimi_linear_decode?utm_source=chatgpt.com">KernelBench Mega · kernelbench.com</a></p>
+<figure class="article-diagram">
+<p><a href="../assets/gpu-performance/diagram-4.svg" title="查看大图"><img alt="MoE 的共享专家与路由专家" src="../assets/gpu-performance/diagram-4.svg" /></a></p>
+<figcaption><a href="../assets/gpu-performance/diagram-4.svg">查看大图</a></figcaption>
+</figure>
+<p>这里有两种专家：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Shared Expert</th>
+<th>Routed Expert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否每次执行</td>
+<td>是</td>
+<td>由 Router 决定</td>
+</tr>
+<tr>
+<td>权重访问</td>
+<td>固定</td>
+<td>动态变化</td>
+</tr>
+<tr>
+<td>缓存复用机会</td>
+<td>通常更高</td>
+<td>依赖路由结果</td>
+</tr>
+<tr>
+<td>本例激活数量</td>
+<td>1</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>这种差异会直接影响缓存命中率和计算时间。</p>
+<h3 id="2-gu-s_down">2. 帖子中的 gu 和 s_down 是什么？<a class="headerlink" href="#2-gu-s_down" title="Permanent link">&para;</a></h3>
+<p>现代 LLM 的专家通常使用 SwiGLU 结构：</p>
+<div class="arithmatex">\[
+g=xW_{gate}
+\]</div>
+<div class="arithmatex">\[
+u=xW_{up}
+\]</div>
+<div class="arithmatex">\[
+h=\operatorname{SiLU}(g)\odot u
+\]</div>
+<div class="arithmatex">\[
+y=hW_{down}
+\]</div>
+<p>对应的计算流程如下：</p>
+<figure class="article-diagram">
+<p><a href="../assets/gpu-performance/diagram-5.svg" title="查看大图"><img alt="Gate、Up 和 Down 投影" src="../assets/gpu-performance/diagram-5.svg" /></a></p>
+<figcaption><a href="../assets/gpu-performance/diagram-5.svg">查看大图</a></figcaption>
+</figure>
+<p>所以帖子里的缩写可以这样理解：</p>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gu</td>
+<td>Gate + Up 两个投影的融合计算</td>
+</tr>
+<tr>
+<td>down</td>
+<td>Down Projection</td>
+</tr>
+<tr>
+<td>s_down</td>
+<td>Shared Expert 的 Down Projection</td>
+</tr>
+<tr>
+<td>routed gu</td>
+<td>被选中的路由专家的 Gate + Up</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>该实现中某个专家计算阶段的名称</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sm">四、核心问题：为什么 SM 会负载不均衡？<a class="headerlink" href="#sm" title="Permanent link">&para;</a></h2>
+<p>回到帖子中最关键的一句话：</p>
+<blockquote>
+<p>在 E2 阶段，Block 164 到 187 只运行了 0.3 微秒的 L2 s_down，然后就闲着，而 Block 0 到 163 在从 DRAM 读取全部 20 MB 的 routed gu。</p>
+</blockquote>
+<p>这段话信息量非常大。
+我查到了同一基准的公开配置，但帖子对应的 Helium 源码和完整 Trace 暂时无法读取。以下根据帖子披露的数据还原其调度原理，具体优化实现不作未经验证的断言。</p>
+<h3 id="1">1. 程序员把工作静态分成了两组<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>假设这个 Megakernel 使用 188 个常驻 Block，每个 SM 驻留一个 Block。
+它的代码逻辑可能类似下面这样：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">164</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 164 个 SM</span>
+<span class="w">    </span><span class="n">compute_routed_gate_up</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 24 个 SM</span>
+<span class="w">    </span><span class="n">compute_shared_down</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="n">grid</span><span class="p">.</span><span class="n">sync</span><span class="p">();</span>
+</code></pre></div>
+<p>于是，GPU 被划分成了两个工作组。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>第一组</th>
+<th>第二组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block 编号</td>
+<td>0～163</td>
+<td>164～187</td>
+</tr>
+<tr>
+<td>SM 数量</td>
+<td>164</td>
+<td>24</td>
+</tr>
+<tr>
+<td>占比</td>
+<td>87.2%</td>
+<td>12.8%</td>
+</tr>
+<tr>
+<td>任务</td>
+<td>Routed GU</td>
+<td>Shared Down</td>
+</tr>
+<tr>
+<td>数据来源</td>
+<td>DRAM</td>
+<td>L2 Cache</td>
+</tr>
+<tr>
+<td>完成时间</td>
+<td>较长</td>
+<td>0.3 μs</td>
+</tr>
+</tbody>
+</table>
+<p>看起来已经把全部 188 个 SM 都安排上了。
+问题在于，<strong>分配了任务，不代表分配了等量的执行时间。</strong></p>
+<h3 id="2_1">2. 为什么两组任务的耗时差那么多？<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<p>有两个原因叠加在一起。</p>
+<h4 id="_2">原因一：任务本身的数据量差距很大<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<p>根据前面提到的公开配置：</p>
+<ul>
+<li>Hidden Size = 2304</li>
+<li>Intermediate Size = 1024</li>
+<li>激活路由专家数量 = 8</li>
+<li>权重精度 = 4-bit</li>
+</ul>
+<p>一个专家的 Gate + Up 权重大小约为：</p>
+<div class="arithmatex">\[
+2\times2304\times1024\times0.5
+=2.25\ MiB
+\]</div>
+<p>8 个专家就是：</p>
+<div class="arithmatex">\[
+8\times2.25=18\ MiB
+\]</div>
+<p>再考虑量化元数据、布局等因素，与帖子中的约 20 MB 数据量很接近。
+而一个 Shared Expert 的 Down 权重只有：</p>
+<div class="arithmatex">\[
+2304\times1024\times0.5
+=1.125\ MiB
+\]</div>
+<p>两者原始权重数据量相差 <strong>16 倍</strong>。
+但分配的 SM 数量只相差：</p>
+<div class="arithmatex">\[
+\frac{164}{24}\approx6.83
+\]</div>
+<p>即便两边访存速度相同，每个 SM 平均承担的数据量也已经不均衡了。</p>
+<h4 id="l2-cache-dram">原因二：L2 Cache 和 DRAM 的速度不同<a class="headerlink" href="#l2-cache-dram" title="Permanent link">&para;</a></h4>
+<p>GPU 中存在多级存储结构。</p>
+<table>
+<thead>
+<tr>
+<th>存储</th>
+<th>位置</th>
+<th>访问速度</th>
+<th>容量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Register</td>
+<td>SM 内部</td>
+<td>极快</td>
+<td>极小</td>
+</tr>
+<tr>
+<td>Shared Memory</td>
+<td>SM 内部</td>
+<td>很快</td>
+<td>小</td>
+</tr>
+<tr>
+<td>L1 Cache</td>
+<td>SM 内部</td>
+<td>很快</td>
+<td>小</td>
+</tr>
+<tr>
+<td>L2 Cache</td>
+<td>GPU 芯片内部</td>
+<td>较快</td>
+<td>中等</td>
+</tr>
+<tr>
+<td>DRAM</td>
+<td>显存芯片</td>
+<td>相对较慢</td>
+<td>大</td>
+</tr>
+</tbody>
+</table>
+<p>Shared Expert 每次都会参与计算，权重有机会保留在 L2 中。
+Routed Expert 每次选中的专家可能不同，权重更容易需要重新从 DRAM 读取。
+在帖子描述的这一次执行中：</p>
+<ul>
+<li>24 个 SM 处理的数据少，而且命中 L2。</li>
+<li>164 个 SM 处理的数据多，而且要访问 DRAM。</li>
+</ul>
+<p>这就导致两组的实际耗时差距进一步扩大。</p>
+<h3 id="3-sm">3. 用时间轴理解 SM 空闲<a class="headerlink" href="#3-sm" title="Permanent link">&para;</a></h3>
+<p>假设 Routed GU 需要 10 μs，而 Shared Down 只需要 0.3 μs。
+这里的 10 μs 是为了说明问题而使用的示例值。</p>
+<table>
+<thead>
+<tr>
+<th>SM 分组</th>
+<th>0～0.3 μs</th>
+<th>0.3～5 μs</th>
+<th>5～10 μs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SM 0～39</td>
+<td>🟩 工作</td>
+<td>🟩 工作</td>
+<td>🟩 工作</td>
+</tr>
+<tr>
+<td>SM 40～79</td>
+<td>🟩 工作</td>
+<td>🟩 工作</td>
+<td>🟩 工作</td>
+</tr>
+<tr>
+<td>SM 80～119</td>
+<td>🟩 工作</td>
+<td>🟩 工作</td>
+<td>🟩 工作</td>
+</tr>
+<tr>
+<td>SM 120～163</td>
+<td>🟩 工作</td>
+<td>🟩 工作</td>
+<td>🟩 工作</td>
+</tr>
+<tr>
+<td>SM 164～187</td>
+<td>🟩 工作</td>
+<td>⬜ 等待</td>
+<td>⬜ 等待</td>
+</tr>
+</tbody>
+</table>
+<p>最后 24 个 SM 在这一阶段中有 97% 的时间都在等待。
+按照这个简化模型，整体 SM 时间利用率为：</p>
+<div class="arithmatex">\[
+\frac{164\times10+24\times0.3}
+{188\times10}
+=87.6\%
+\]</div>
+<p>也就是约 12.4% 的 SM 时间被浪费了。
+这叫作 <strong>Load Imbalance（负载不均衡）</strong>，也经常表现为 <strong>Tail Effect（拖尾效应）</strong>。
+但要注意，损失 12.4% 的 SM 时间，并不意味着修复后一定能提速 12.4%。如果 164 个 SM 已经把显存带宽跑满了，剩余 SM 加入也未必能显著缩短时间。</p>
+<h2 id="gpu-sm">五、为什么 GPU 不自动让空闲的 SM 帮忙？<a class="headerlink" href="#gpu-sm" title="Permanent link">&para;</a></h2>
+<p>这是理解 Megakernel 最重要的问题之一。
+GPU 的调度器并不知道：</p>
+<ul>
+<li>哪个 Block 在计算 Shared Expert。</li>
+<li>哪个 Block 在计算 Routed Expert。</li>
+<li>哪个任务还剩多少数据。</li>
+<li>哪部分计算可以拆出来交给其他 Block。</li>
+</ul>
+<p>它只能调度程序已经定义好的工作。</p>
+<h3 id="kernel">普通 Kernel 的情况<a class="headerlink" href="#kernel" title="Permanent link">&para;</a></h3>
+<p>假设 GPU 有 188 个 SM，程序发出了 10,000 个 Block。
+当某个 SM 执行完一个 Block 后，调度器可以继续给它分配新的 Block。</p>
+<figure class="article-diagram">
+<p><a href="../assets/gpu-performance/diagram-6.svg" title="查看大图"><img alt="普通 Kernel 的硬件调度" src="../assets/gpu-performance/diagram-6.svg" /></a></p>
+<figcaption><a href="../assets/gpu-performance/diagram-6.svg">查看大图</a></figcaption>
+</figure>
+<p>只要还有足够多的待执行 Block，硬件就有机会自动平衡负载。</p>
+<h3 id="megakernel">Megakernel 的情况<a class="headerlink" href="#megakernel" title="Permanent link">&para;</a></h3>
+<p>帖子使用的是 Cooperative Megakernel，常见实现方式是 Persistent Kernel（常驻内核）。
+只启动足够驻留在 GPU 上的一批 Block，让它们从头到尾执行整个推理流程。</p>
+<div class="highlight"><pre><span></span><code><span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">megakernel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="n">compute_attention</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">grid</span><span class="p">.</span><span class="n">sync</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">compute_moe</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">grid</span><span class="p">.</span><span class="n">sync</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">compute_next_layer</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">grid</span><span class="p">.</span><span class="n">sync</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这时候，提前完成的 Block 会停在：</p>
+<div class="highlight"><pre><span></span><code><span class="n">grid</span><span class="p">.</span><span class="n">sync</span><span class="p">();</span>
+</code></pre></div>
+<p>等待其他 Block。
+它还没有结束，自然也没有释放自己的资源。同时，程序没有给它安排下一份可以执行的工作。
+Cooperative Groups 允许跨 Block 进行全局同步，这也要求开发者正确规划整个 Grid 的驻留和同步行为。<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html?utm_source=chatgpt.com">CUDA Programming Guide</a>
+<strong>Megakernel 把一部分原本由硬件负责的工作调度，交给了程序员自己。</strong>
+这也是它特别难写的原因。</p>
+<h2 id="sm_1">六、如何解决 SM 不均衡？<a class="headerlink" href="#sm_1" title="Permanent link">&para;</a></h2>
+<p>通常有以下几种方案。</p>
+<h3 id="sm_2">方案一：重新分配 SM 数量<a class="headerlink" href="#sm_2" title="Permanent link">&para;</a></h3>
+<p>原来的划分：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>原分配</th>
+<th>示例调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routed GU</td>
+<td>164</td>
+<td>184</td>
+</tr>
+<tr>
+<td>Shared Down</td>
+<td>24</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>让更多 SM 参与耗时长的任务。
+理想目标是：</p>
+<div class="arithmatex">\[
+T_{routed}(N_r)\approx T_{shared}(N_s)
+\]</div>
+<p>同时满足：</p>
+<div class="arithmatex">\[
+N_r+N_s=188
+\]</div>
+<p>最好的分配比例需要通过实测得到，因为显存带宽、缓存吞吐量不会随着 SM 数量线性增长。</p>
+<h3 id="sm_3">方案二：让所有 SM 都参与主要任务<a class="headerlink" href="#sm_3" title="Permanent link">&para;</a></h3>
+<p>例如：</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">164</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">compute_shared_down</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="c1">// 所有 188 个 Block 都参与</span>
+<span class="n">compute_routed_gu</span><span class="p">();</span>
+
+<span class="n">grid</span><span class="p">.</span><span class="n">sync</span><span class="p">();</span>
+</code></pre></div>
+<p>让完成轻任务的 Block 继续参与重任务。
+当然，需要保证数据依赖正确，并重新设计每个 Block 的工作范围。</p>
+<h3 id="dynamic-scheduling">方案三：动态任务队列（Dynamic Scheduling）<a class="headerlink" href="#dynamic-scheduling" title="Permanent link">&para;</a></h3>
+<p>把矩阵计算切分成大量小任务，也就是 Tile。
+每个 Block 完成当前 Tile 后，继续领取下一个。</p>
+<div class="highlight"><pre><span></span><code><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">atomicAdd</span><span class="p">(</span><span class="o">&amp;</span><span class="n">counter</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tile</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">num_tiles</span><span class="p">)</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">compute_tile</span><span class="p">(</span><span class="n">tile</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">grid</span><span class="p">.</span><span class="n">sync</span><span class="p">();</span>
+</code></pre></div>
+<p>这样执行快的 SM 就能多领取一些任务。
+这种设计也常被称为动态负载均衡。在更复杂的实现中，还可以采用 Work Stealing，让空闲的工作单元从其他队列获取任务。
+代价是增加原子操作、调度开销，并可能影响缓存局部性。
+所以 GPU 优化经常需要在以下因素中权衡：</p>
+<ul>
+<li>负载均衡</li>
+<li>调度成本</li>
+<li>数据局部性</li>
+<li>同步成本</li>
+<li>显存带宽</li>
+</ul>
+<h2 id="megakernel_1">七、为什么还要设计 Megakernel？<a class="headerlink" href="#megakernel_1" title="Permanent link">&para;</a></h2>
+<p>既然这么难，为什么不直接用 PyTorch？
+因为普通推理包含大量独立的 Kernel 启动。
+例如一个简化的 Transformer 层：</p>
+<figure class="article-diagram">
+<p><a href="../assets/gpu-performance/diagram-7.svg" title="查看大图"><img alt="Decode 阶段的算子流程" src="../assets/gpu-performance/diagram-7.svg" /></a></p>
+<figcaption><a href="../assets/gpu-performance/diagram-7.svg">查看大图</a></figcaption>
+</figure>
+<p>传统执行方式下，这些操作可能分别调用不同的 CUDA Kernel。
+这会产生三个主要问题。</p>
+<h4 id="1-kernel-launch-overhead">1. Kernel Launch Overhead<a class="headerlink" href="#1-kernel-launch-overhead" title="Permanent link">&para;</a></h4>
+<p>每次启动 Kernel 都存在调度和提交成本。
+假设一次推理有 200 次 Kernel 启动，每次产生 3 μs 无法被隐藏的额外开销：</p>
+<div class="arithmatex">\[
+200\times3\ \mu s=600\ \mu s
+\]</div>
+<p>对于追求微秒级延迟的 Decode 任务，这已经非常昂贵。</p>
+<h4 id="2_2">2. 中间数据反复读写<a class="headerlink" href="#2_2" title="Permanent link">&para;</a></h4>
+<p>假设有三个操作：</p>
+<div class="highlight"><pre><span></span><code><span class="n">a</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">silu</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="n">z</span>
+</code></pre></div>
+<p>分开执行时，中间结果 a 和 b 通常要写入全局内存，再由下一个 Kernel 读取。
+融合后：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">silu</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+
+<span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+</code></pre></div>
+<p>中间变量可以一直保留在寄存器中。</p>
+<h4 id="3-gpu">3. 小算子无法充分利用 GPU<a class="headerlink" href="#3-gpu" title="Permanent link">&para;</a></h4>
+<p>比如 RMSNorm、残差相加、激活函数等，单个算子的任务量可能很小，GPU 刚开始工作就结束了。
+Megakernel 有机会把多个独立任务安排在同一阶段，或者直接融合它们。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>普通执行</th>
+<th>Megakernel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel 启动次数</td>
+<td>多次</td>
+<td>一次</td>
+</tr>
+<tr>
+<td>中间数据</td>
+<td>经常经过全局内存</td>
+<td>尽可能保留在片上</td>
+</tr>
+<tr>
+<td>跨算子调度</td>
+<td>框架和硬件</td>
+<td>程序员显式安排</td>
+</tr>
+<tr>
+<td>跨阶段同步</td>
+<td>Kernel 边界</td>
+<td>Grid 同步等机制</td>
+</tr>
+<tr>
+<td>编程难度</td>
+<td>较低</td>
+<td>极高</td>
+</tr>
+<tr>
+<td>负载均衡</td>
+<td>硬件可以部分处理</td>
+<td>更依赖手工设计</td>
+</tr>
+</tbody>
+</table>
+<p>这就是帖子中 <strong>Single-launch Cooperative CUDA Megakernel</strong> 的意义。</p>
+<h2 id="387-mb-register-spills">八、38.7 MB Register Spills 是什么？<a class="headerlink" href="#387-mb-register-spills" title="Permanent link">&para;</a></h2>
+<p>这是帖子提到的第二个重要问题。</p>
+<h3 id="1_1">1. 寄存器为什么会溢出？<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<p>寄存器是 GPU 中速度非常快的存储资源，但数量有限。
+例如：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">acc</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span>
+</code></pre></div>
+<p>编译器会尽量把这些变量放在寄存器中。
+普通 Kernel 只执行一个算子，需要的临时变量相对较少。
+但 Megakernel 中可能同时出现：</p>
+<ul>
+<li>Attention 累加器</li>
+<li>Softmax 临时变量</li>
+<li>MoE 权重</li>
+<li>解量化中间值</li>
+<li>矩阵乘法累加器</li>
+<li>各种地址和索引</li>
+</ul>
+<p>如果同时存活的变量太多，编译器可能不得不将部分变量放到 Local Memory 中。
+这叫 <strong>Register Spilling（寄存器溢出）</strong>。</p>
+<figure class="article-diagram">
+<p><a href="../assets/gpu-performance/diagram-8.svg" title="查看大图"><img alt="寄存器不足时的溢出流程" src="../assets/gpu-performance/diagram-8.svg" /></a></p>
+<figcaption><a href="../assets/gpu-performance/diagram-8.svg">查看大图</a></figcaption>
+</figure>
+<p>CUDA 的 Local Memory 虽然叫 Local，但其底层存储位于设备内存，访问可以经过缓存。
+因此，原本一次简单的寄存器读写，可能变成代价昂贵的内存访问。
+帖子中的 38.7 MB 很可能表示分析工具统计到的相关溢出访存流量，具体读写口径需要原始报告确认。</p>
+<h3 id="2-80">2. 为什么是每个线程 80 个寄存器？<a class="headerlink" href="#2-80" title="Permanent link">&para;</a></h3>
+<p>寄存器还会影响 GPU 的 Occupancy（占用率）。
+假设一个 SM 拥有 65,536 个 32-bit 寄存器，每个 Block 有 256 个线程。
+仅考虑寄存器限制：</p>
+<table>
+<thead>
+<tr>
+<th>每线程寄存器数</th>
+<th>每 Block 消耗</th>
+<th>理论可驻留 Block 数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32</td>
+<td>8,192</td>
+<td>8</td>
+</tr>
+<tr>
+<td>64</td>
+<td>16,384</td>
+<td>4</td>
+</tr>
+<tr>
+<td>80</td>
+<td>20,480</td>
+<td>3</td>
+</tr>
+<tr>
+<td>128</td>
+<td>32,768</td>
+<td>2</td>
+</tr>
+<tr>
+<td>160</td>
+<td>40,960</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>实际还要考虑线程上限、共享内存、寄存器分配粒度等限制。
+这就形成了一个权衡：</p>
+<ul>
+<li>寄存器太少，容易 Spill。</li>
+<li>寄存器太多，可驻留 Warp 数量减少，隐藏访存延迟的能力可能降低。</li>
+</ul>
+<p>帖子中的模型最终找到了每线程 80 个寄存器、Spill 为零的配置。
+这个数字是该实现的优化结果，并没有普适性。
+常见的解决方法包括：</p>
+<ul>
+<li>缩短变量生命周期。</li>
+<li>减少循环展开程度。</li>
+<li>减小 Tile 大小。</li>
+<li>复用累加器。</li>
+<li>把部分中间数据移入 Shared Memory。</li>
+<li>调整编译器寄存器限制。</li>
+</ul>
+<h2 id="209m-shared-memory-bank-conflicts">九、20.9M Shared Memory Bank Conflicts 是什么？<a class="headerlink" href="#209m-shared-memory-bank-conflicts" title="Permanent link">&para;</a></h2>
+<p>Shared Memory 也有自己的性能陷阱。</p>
+<h3 id="1-shared-memory-32-bank">1. Shared Memory 内部有 32 个 Bank<a class="headerlink" href="#1-shared-memory-32-bank" title="Permanent link">&para;</a></h3>
+<p>以常见的 32-bit 访问为例，共享内存被划分成 32 个可以并行访问的 Bank。
+一个 Warp 恰好有 32 个线程。
+如果每个线程访问不同的 Bank，就可以高效并行。
+例如：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">smem</span><span class="p">[</span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">];</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>地址索引</th>
+<th>Bank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>31</td>
+<td>31</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<p>这是理想情况。</p>
+<h3 id="2_3">2. 什么情况下发生冲突？<a class="headerlink" href="#2_3" title="Permanent link">&para;</a></h3>
+<p>考虑下面的代码：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">smem</span><span class="p">[</span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">32</span><span class="p">];</span>
+</code></pre></div>
+<p>由于在这个例子中：</p>
+<div class="arithmatex">\[
+Bank=index\bmod32
+\]</div>
+<p>所以：</p>
+<table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>地址索引</th>
+<th>Bank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>32</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>64</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>96</td>
+<td>0</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>31</td>
+<td>992</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>32 个线程全部访问同一个 Bank 的不同地址。
+于是一次并行请求可能需要被拆成 32 次无冲突请求。
+这叫 <strong>32-way Bank Conflict</strong>。如果线程读取的是完全相同的地址，则可以利用广播机制，属于另一种情况。<a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html?highlight=bank&amp;utm_source=chatgpt.com">docs.nvidia.com</a></p>
+<h3 id="3">3. 如何解决？<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>经典方法是 Padding。
+原来：</p>
+<div class="highlight"><pre><span></span><code><span class="n">__shared__</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">tile</span><span class="p">[</span><span class="mi">32</span><span class="p">][</span><span class="mi">32</span><span class="p">];</span>
+</code></pre></div>
+<p>修改为：</p>
+<div class="highlight"><pre><span></span><code><span class="n">__shared__</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">tile</span><span class="p">[</span><span class="mi">32</span><span class="p">][</span><span class="mi">33</span><span class="p">];</span>
+</code></pre></div>
+<p>当线程按列读取时，访问步长从 32 变成 33。</p>
+<table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>原 Bank</th>
+<th>修改后的 Bank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>31</td>
+<td>0</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<p>仅仅多分配一列，就可以消除这个例子中的 Bank Conflict。
+这也是 CUDA 优化非常有意思的地方：<strong>数学计算完全没变，仅改变数据布局，性能就可能显著提升。</strong></p>
+<h2 id="warp-divergence">十、Warp Divergence 为什么会造成死锁？<a class="headerlink" href="#warp-divergence" title="Permanent link">&para;</a></h2>
+<p>帖子还提到修复了一个 Attention Reduction 中的死锁。
+首先理解 SIMT（Single Instruction, Multiple Threads）。
+一个 Warp 中有 32 个线程，共同执行指令。
+假设出现以下代码：</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lane_id</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">compute_A</span><span class="p">();</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">compute_B</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>由于不同线程走了不同的执行路径，GPU 可能需要分别执行两条路径。
+这就叫 <strong>Warp Divergence（线程束分歧）</strong>。
+普通分歧主要影响性能，但如果分支中存在错误的同步，就可能产生死锁。
+例如：</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">128</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">__syncthreads</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>假设 Block 中存在 256 个线程。
+只有前 128 个线程到达同步点，其他线程没有到达。
+这是不合法的同步方式，可能导致程序挂起或出现未定义行为。
+Attention 中经常需要进行 Reduction（归约），例如：</p>
+<div class="arithmatex">\[
+m=\max(x_0,x_1,\ldots,x_{31})
+\]</div>
+<p>或者：</p>
+<div class="arithmatex">\[
+s=\sum_{i=0}^{31}x_i
+\]</div>
+<p>CUDA 通常使用 Warp Shuffle 指令实现：</p>
+<div class="highlight"><pre><span></span><code><span class="n">__shfl_down_sync</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span><span class="p">);</span>
+</code></pre></div>
+<p>如果 mask 声明参与同步的线程与实际执行该指令的线程不一致，就可能产生未定义行为。
+所以 Megakernel 不仅需要性能优化，还要非常小心地保证所有线程的同步关系正确。</p>
+<h2 id="l2-cache-microbenchmark">十一、为什么要专门写 L2 Cache Microbenchmark？<a class="headerlink" href="#l2-cache-microbenchmark" title="Permanent link">&para;</a></h2>
+<p>这是我认为帖子中体现工程能力比较强的地方。
+因为 GPU 的实际性能很难仅仅通过理论参数预测。
+例如你知道某张显卡的：</p>
+<ul>
+<li>显存峰值带宽</li>
+<li>L2 Cache 容量</li>
+<li>SM 数量</li>
+<li>理论峰值算力</li>
+</ul>
+<p>但你依然不知道：</p>
+<ul>
+<li>164 个 SM 能否跑满显存带宽？</li>
+<li>24 个 SM 能跑到多高的 L2 带宽？</li>
+<li>读取 20 MB 权重实际需要多少时间？</li>
+<li>不同访问步长对吞吐量有什么影响？</li>
+<li>Shared Expert 权重能否一直留在 L2？</li>
+<li>DRAM 读取和 L2 读取能否有效重叠？</li>
+</ul>
+<p>所以需要编写 Microbenchmark（微基准测试），单独测量某一种硬件行为。
+例如固定数据量，改变参与工作的 SM 数量：</p>
+<table>
+<thead>
+<tr>
+<th>参与 SM 数量</th>
+<th>假设实测 DRAM 带宽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>300 GB/s</td>
+</tr>
+<tr>
+<td>32</td>
+<td>600 GB/s</td>
+</tr>
+<tr>
+<td>64</td>
+<td>1100 GB/s</td>
+</tr>
+<tr>
+<td>128</td>
+<td>1650 GB/s</td>
+</tr>
+<tr>
+<td>164</td>
+<td>1750 GB/s</td>
+</tr>
+<tr>
+<td>188</td>
+<td>1780 GB/s</td>
+</tr>
+</tbody>
+</table>
+<p>以上是示意数据。
+如果测出来是这个结果，那么从 164 个 SM 增加到 188 个 SM，带宽仅提高约 1.7%。
+这时候，更好的方案可能是让剩余 SM 同时处理其他独立计算，尽量隐藏这段 DRAM 访问时间。
+<strong>SM 全部忙碌并不是最终优化目标，真正的目标是缩短整个 Decode Step 的关键路径。</strong></p>
+<h2 id="3370x-3248x">十二、为什么 33.70x 反而不如 32.48x？<a class="headerlink" href="#3370x-3248x" title="Permanent link">&para;</a></h2>
+<p>这个问题涉及 Benchmark 的可靠性。
+加速比的公式是：</p>
+<div class="arithmatex">\[
+Speedup=\frac{T_{baseline}}{T_{optimized}}
+\]</div>
+<p>假设有两次测试：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>版本 A</th>
+<th>版本 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyTorch 基准耗时</td>
+<td>3248 μs</td>
+<td>3403.7 μs</td>
+</tr>
+<tr>
+<td>优化后耗时</td>
+<td><strong>100 μs</strong></td>
+<td>101 μs</td>
+</tr>
+<tr>
+<td>加速比</td>
+<td>32.48x</td>
+<td><strong>33.70x</strong></td>
+</tr>
+</tbody>
+</table>
+<p>虽然版本 B 的加速比更好，但实际上它的运行时间更长。
+原因是这一次 PyTorch Baseline 自己变慢了。
+可能的干扰包括：</p>
+<ul>
+<li>GPU 动态频率变化。</li>
+<li>温度和功耗限制。</li>
+<li>Cache 冷热状态。</li>
+<li>其他进程干扰。</li>
+<li>CPU 调度抖动。</li>
+<li>Warmup 不充分。</li>
+</ul>
+<p>所以比较不同优化版本时，更可靠的主要指标是：</p>
+<div class="arithmatex">\[
+\boxed{\text{Steady-state latency，稳定状态下的实际耗时}}
+\]</div>
+<p>这也解释了帖子中为什么模型最终选择了 32.48x。
+另外，32.48x 表示相对于指定 PyTorch Baseline 的加速比，并不代表它比其他 AI 模型写的 Kernel 快 32 倍，更不能直接推导出完整 Kimi 模型的端到端推理也能加速 32 倍。</p>
+<h2 id="_3">十三、如何从整体上理解这次优化？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>这篇帖子实际上涵盖了 GPU 优化的多个层次。</p>
+<table>
+<thead>
+<tr>
+<th>优化层次</th>
+<th>发现的问题</th>
+<th>优化目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型层</td>
+<td>Decode 权重复用率低</td>
+<td>减少数据搬运</td>
+</tr>
+<tr>
+<td>算子层</td>
+<td>大量独立 Kernel</td>
+<td>Kernel Fusion</td>
+</tr>
+<tr>
+<td>GPU 层</td>
+<td>24 个 SM 提前空闲</td>
+<td>负载均衡</td>
+</tr>
+<tr>
+<td>Cache 层</td>
+<td>L2 与 DRAM 访问成本不同</td>
+<td>改善缓存利用</td>
+</tr>
+<tr>
+<td>SM 层</td>
+<td>38.7 MB Register Spills</td>
+<td>降低寄存器压力</td>
+</tr>
+<tr>
+<td>Shared Memory 层</td>
+<td>2090 万 Bank Conflicts</td>
+<td>优化内存布局</td>
+</tr>
+<tr>
+<td>Warp 层</td>
+<td>分支与同步死锁</td>
+<td>正确协调线程</td>
+</tr>
+<tr>
+<td>测量层</td>
+<td>Speedup 受到基准波动影响</td>
+<td>关注真实延迟</td>
+</tr>
+</tbody>
+</table>
+<p>最后再区分几个非常容易混淆的概念：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>真正衡量的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Occupancy</td>
+<td>有多少 Warp 驻留在 SM 上</td>
+</tr>
+<tr>
+<td>SM Utilization</td>
+<td>SM 有多少时间处于活跃状态</td>
+</tr>
+<tr>
+<td>Load Balance</td>
+<td>不同 SM 的工作时间是否均衡</td>
+</tr>
+<tr>
+<td>Compute Utilization</td>
+<td>计算单元的能力发挥了多少</td>
+</tr>
+<tr>
+<td>Memory Bandwidth Utilization</td>
+<td>显存带宽发挥了多少</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>完成一次任务需要多久</td>
+</tr>
+</tbody>
+</table>
+<p>这些指标之间并不等价。
+完全可能出现：</p>
+<ul>
+<li>Occupancy 很高，但所有 Warp 都在等显存。</li>
+<li>SM 利用率很高，但大量时间消耗在无效的数据搬运上。</li>
+<li>13% 的 SM 闲置，但显存带宽已经饱和。</li>
+<li>降低 Occupancy，消除了 Register Spill，最终程序反而更快。</li>
+</ul>
+<p><strong>GPU 优化的本质，就是找到当前限制整体执行速度的资源，通过重新组织计算、数据移动和任务调度，缩短最终执行时间。</strong>
+而 Megakernel 最难的地方在于，这些问题需要放在一起考虑。解决其中一个瓶颈之后，另一个瓶颈往往马上就暴露出来了。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+  
+  <div class="article-home">
+    <a href=".."><span aria-hidden="true">←</span> 返回首页</a>
+  </div>
+
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "toc.follow", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.16.22/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>

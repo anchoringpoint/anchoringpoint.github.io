@@ -573,3 +573,24 @@
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+.md-typeset .article-diagram {
+  display: block;
+  max-width: 100%;
+  margin: 1.1rem 0;
+  text-align: center;
+}
+
+.md-typeset .article-diagram img {
+  max-width: 100%;
+  height: auto;
+  padding: .35rem;
+  border: 1px solid var(--blog-border);
+  border-radius: .4rem;
+  background: #f8fbff;
+}
+
+.md-typeset .article-diagram figcaption {
+  margin: .25rem 0 0;
+  font-style: normal;
+}
